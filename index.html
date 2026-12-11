@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Lista de Organização da Rotina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9f0ee;
+    --grid:rgba(15,76,76,.07);
+    --panel:#ffffff;
+    --panel-2:#f4f8f7;
+    --ink:#14201f;
+    --muted:#5b6d6a;
+    --line:#d3dfdc;
+    --teal:#0f4c4c;
+    --teal-strong:#0a3838;
+    --teal-soft:#e0efec;
+    --coral:#c94f2e;
+    --coral-soft:#fdeee8;
+    --amber:#9a6206;
+    --amber-soft:#fdf3dc;
+    --slate-soft:#e8edf2;
+    --slate-ink:#40536b;
+    --field:#ffffff;
+    --shadow:0 14px 34px rgba(15,54,54,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1515;
+      --grid:rgba(140,210,200,.06);
+      --panel:#16201f;
+      --panel-2:#1b2827;
+      --ink:#edf4f2;
+      --muted:#a7bab5;
+      --line:#2c3d3b;
+      --teal:#5fc4b5;
+      --teal-strong:#8fd8cc;
+      --teal-soft:#1d3532;
+      --coral:#ff9a7a;
+      --coral-soft:#38231d;
+      --amber:#f2c66d;
+      --amber-soft:#352b16;
+      --slate-soft:#22303f;
+      --slate-ink:#b9c9dc;
+      --field:#101a19;
+      --shadow:0 14px 34px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0;
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      var(--bg);
+    background-size:28px 28px,28px 28px,auto;
+    padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 8px}
+  h1,h2,h3{line-height:1.12;margin:0}
+  p{margin:0}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{
+    font:inherit;font-size:16px;color:var(--ink);background:var(--field);
+    border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;
+    min-height:48px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  textarea{resize:vertical;min-height:52px;line-height:1.4}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:0 0 6px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;gap:16px;margin:6px 0 18px}
+  @media(min-width:820px){ .hero{grid-template-columns:1.5fr 1fr;align-items:stretch} }
+  .hero-main{
+    background:var(--teal);color:#f2faf8;border-radius:26px;padding:26px 22px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){ .hero-main{background:#123c3a;color:#eaf6f3} }
+  .hero-main::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+  .hero-main>*{position:relative;z-index:1}
+  .hero-main h1{font-size:clamp(1.75rem,6vw,2.7rem);font-weight:700;letter-spacing:-.02em;max-width:14ch}
+  .hero-main p{margin-top:12px;font-size:1.02rem;line-height:1.55;color:#d7ebe7;max-width:52ch}
+  .hero-rule{
+    margin-top:18px;display:inline-flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    padding:10px 14px;border-radius:999px;font-weight:600;font-size:.92rem;
+  }
+  .hero-rule .dot{width:9px;height:9px;border-radius:50%;background:#f2c66d;flex:none}
+  .week-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+  .week-card h2{font-size:1.05rem;margin-bottom:4px}
+  .week-card p{color:var(--muted);font-size:.92rem;line-height:1.5;margin-bottom:16px}
+  .week-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .week-card .phrase{margin-top:14px}
+
+  /* ---------- step nav ---------- */
+  .stepnav{
+    position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;
+    box-shadow:var(--shadow);margin-bottom:18px;
+  }
+  .stepnav a{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;border-radius:11px;padding:8px 6px;text-align:center;
+  }
+  .stepnav a:hover{background:var(--panel-2)}
+  .stepnav .n{
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
+    background:var(--teal-soft);color:var(--teal-strong);border-radius:8px;padding:3px 7px;flex:none;
+  }
+  @media(max-width:560px){ .stepnav a{flex-direction:column;gap:3px;font-size:.82rem;padding:7px 2px} }
+
+  /* ---------- sections ---------- */
+  section.panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:26px;
+    padding:24px 18px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:96px;
+  }
+  @media(min-width:820px){ section.panel{padding:30px 30px} }
+  .sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
+  .sec-num{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1rem;flex:none;
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:var(--teal);color:#f2faf8;
+  }
+  @media (prefers-color-scheme: dark){ .sec-num{background:#1d4a47;color:#cdeee7} }
+  .sec-head h2{font-size:clamp(1.3rem,4.5vw,1.7rem);letter-spacing:-.015em;padding-top:4px}
+  .sec-intro{color:var(--muted);line-height:1.6;max-width:68ch;margin:6px 0 20px}
+  .sec-intro strong{color:var(--ink)}
+
+  /* ---------- item rows ---------- */
+  .item-row{
+    border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;background:var(--panel-2);
+  }
+  .item-top{display:grid;grid-template-columns:1fr 44px;gap:10px;align-items:start}
+  .item-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media(min-width:820px){ .item-grid{grid-template-columns:repeat(4,1fr)} }
+  .icon-btn{
+    width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--field);color:var(--muted);display:grid;place-items:center;flex:none;
+  }
+  .icon-btn:hover{color:var(--coral);border-color:var(--coral)}
+  .icon-btn svg{width:19px;height:19px}
+  .add-btn{
+    width:100%;min-height:52px;border-radius:14px;border:1.5px dashed var(--teal);
+    background:transparent;color:var(--teal-strong);font-weight:700;font-size:.98rem;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .add-btn:hover{background:var(--teal-soft)}
+  .add-btn svg{width:18px;height:18px}
+
+  /* ---------- triage ---------- */
+  .triage{display:grid;gap:14px}
+  @media(min-width:900px){ .triage{grid-template-columns:repeat(3,1fr);align-items:start} }
+  .group{border-radius:var(--radius);padding:16px;border:1.5px solid var(--line)}
+  .group.urgent{background:var(--coral-soft)}
+  .group.important{background:var(--teal-soft)}
+  .group.later{background:var(--slate-soft)}
+  .group-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .group-head .gdot{width:12px;height:12px;border-radius:50%;flex:none}
+  .urgent .gdot{background:var(--coral)} .important .gdot{background:var(--teal)} .later .gdot{background:var(--slate-ink)}
+  .group-head h3{font-size:1.02rem;flex:1}
+  .count{
+    font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 10px;
+  }
+  .group .hint{font-size:.88rem;color:var(--muted);line-height:1.5;margin-bottom:12px}
+  .group-items{display:grid;gap:8px}
+  .group-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+  .group-item .t{font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+  .group-item .meta{font-size:.83rem;color:var(--muted);margin-top:3px;line-height:1.45}
+  .group-item select{min-height:42px;font-size:.9rem;margin-top:9px;padding:8px 10px}
+  .group-empty{font-size:.9rem;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px;padding:14px;line-height:1.5;background:var(--panel)}
+  .unclassified{margin-top:14px;font-size:.92rem;color:var(--amber);background:var(--amber-soft);border-radius:14px;padding:12px 14px;line-height:1.5;display:none}
+  .unclassified.show{display:block}
+
+  .priorities{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+  .priorities h3{font-size:1.08rem;margin-bottom:4px}
+  .priorities p{color:var(--muted);font-size:.92rem;line-height:1.55;margin-bottom:14px}
+  .priority-grid{display:grid;gap:12px}
+  @media(min-width:820px){ .priority-grid{grid-template-columns:repeat(3,1fr)} }
+  .priority{display:flex;gap:10px;align-items:center}
+  .priority .pn{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;flex:none;width:38px;height:48px;
+    display:grid;place-items:center;border-radius:12px;background:var(--amber-soft);color:var(--amber);
+  }
+
+  /* ---------- week blocks ---------- */
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+  .day-btn{
+    min-height:52px;border-radius:13px;border:1.5px solid var(--line);background:var(--panel-2);
+    color:var(--ink);font-weight:700;font-size:.88rem;padding:6px 2px;line-height:1.2;
+  }
+  .day-btn small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.72rem;color:var(--muted);margin-top:2px}
+  .day-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#f2faf8}
+  .day-btn[aria-pressed="true"] small{color:#bfe0da}
+  @media (prefers-color-scheme: dark){ .day-btn[aria-pressed="true"]{background:#1d4a47;border-color:#2a655f;color:#eaf6f3} }
+  .day-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:14px}
+  .day-title h3{font-size:1.2rem}
+  .day-title span{color:var(--muted);font-size:.92rem}
+  .block{
+    border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;background:var(--panel-2);
+  }
+  .block.done{opacity:.72}
+  .block.done .task-input{text-decoration:line-through}
+  .block-top{display:grid;grid-template-columns:150px 150px 44px;gap:10px;align-items:end}
+  .block-top>*,.item-grid>*,.block-grid>*{min-width:0}
+  @media(max-width:480px){ .block-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 44px} }
+  .block-grid{display:grid;gap:10px;margin-top:10px}
+  @media(min-width:820px){ .block-grid{grid-template-columns:1.6fr 1fr auto;align-items:end} }
+  .done-btn{
+    min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);
+    color:var(--muted);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;width:100%;
+  }
+  @media(min-width:820px){ .done-btn{width:auto} }
+  .done-btn svg{width:18px;height:18px}
+  .done-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#f2faf8}
+  @media (prefers-color-scheme: dark){ .done-btn[aria-pressed="true"]{background:#1d4a47;border-color:#2a655f;color:#eaf6f3} }
+  .progress-line{display:flex;align-items:center;gap:12px;margin:18px 0 4px}
+  .progress-track{flex:1;height:10px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
+  .progress-fill{height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .3s}
+  .progress-line span{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;white-space:nowrap}
+
+  /* ---------- rest & review ---------- */
+  .rest-grid{display:grid;gap:14px}
+  @media(min-width:820px){ .rest-grid{grid-template-columns:repeat(3,1fr)} .rest-grid .wide{grid-column:span 2} }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{
+    min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel-2);
+    color:var(--ink);font-weight:600;font-size:.9rem;padding:8px 15px;
+  }
+  .chip:hover{border-color:var(--teal);background:var(--teal-soft)}
+  .review-grid{display:grid;gap:14px}
+  @media(min-width:820px){ .review-grid{grid-template-columns:repeat(3,1fr)} }
+
+  /* ---------- footer / actions ---------- */
+  .closing{text-align:center;padding:8px 12px 4px;color:var(--muted);line-height:1.6}
+  .closing strong{color:var(--ink)}
+  .clear-row{display:flex;justify-content:center;margin:16px 0 8px}
+  .clear-btn{
+    min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);
+    color:var(--muted);font-weight:600;padding:10px 20px;
+  }
+  .clear-btn.confirm{border-color:var(--coral);color:var(--coral);background:var(--coral-soft)}
+  .actionbar{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:30;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:min(680px,calc(100% - 24px));
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:12px;display:grid;gap:10px;
+  }
+  .actionbar p{font-size:.85rem;color:var(--muted);line-height:1.45;text-align:center}
+  .action-btns{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+  .btn{
+    min-height:54px;border-radius:14px;font-weight:700;font-size:1rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;
+  }
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-primary{background:var(--teal);border:1.5px solid var(--teal);color:#f2faf8}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#1d4a47;border-color:#2a655f;color:#eaf6f3} }
+  .btn-ghost{background:var(--panel-2);border:1.5px solid var(--line);color:var(--ink)}
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);z-index:40;opacity:0;pointer-events:none;
+    bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--ink);color:var(--bg);font-weight:600;font-size:.94rem;line-height:1.4;
+    padding:13px 20px;border-radius:18px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s;
+    max-width:calc(100% - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media print{
+    .stepnav,.actionbar,.toast,.add-btn,.clear-row,.icon-btn,.chips{display:none!important}
+    body{background:#fff;padding-bottom:0}
+    section.panel,.week-card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-main">
+      <h1>Sua semana, um bloco de cada vez.</h1>
+      <p>Trabalho e faculdade ao mesmo tempo pesam mesmo. Tire tudo da cabeça, separe o que importa agora e monte blocos de 40 a 50 minutos com pausa — sem tentar resolver tudo hoje.</p>
+      <span class="hero-rule"><span class="dot" aria-hidden="true"></span>Um bloco de cada vez. O resto espera na lista.</span>
+    </div>
+    <div class="week-card">
+      <h2>Semana de</h2>
+      <p>Preencha uma vez por semana, do jeito que der. Não precisa ficar perfeito para funcionar.</p>
+      <div class="week-fields">
+        <div>
+          <label for="weekStart">Começa em</label>
+          <input id="weekStart" type="text" inputmode="numeric" placeholder="Ex.: 15/12" autocomplete="off">
+        </div>
+        <div>
+          <label for="weekEnd">Termina em</label>
+          <input id="weekEnd" type="text" inputmode="numeric" placeholder="Ex.: 21/12" autocomplete="off">
+        </div>
+      </div>
+      <div class="phrase">
+        <label for="weekPhrase">Uma frase para lembrar nesta semana</label>
+        <input id="weekPhrase" type="text" placeholder="Ex.: feito é melhor que perfeito" autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <nav class="stepnav" aria-label="Passos da lista">
+    <a href="#passo1"><span class="n">01</span> Tirar da cabeça</a>
+    <a href="#passo2"><span class="n">02</span> Separar</a>
+    <a href="#passo3"><span class="n">03</span> Montar blocos</a>
+  </nav>
+
+  <!-- PASSO 1 -->
+  <section class="panel" id="passo1" aria-labelledby="h-passo1">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <h2 id="h-passo1">Tirar tudo da cabeça</h2>
+    </div>
+    <p class="sec-intro">Liste tudo que está pesando — trabalho, aulas, provas, coisas de casa — <strong>sem filtrar e sem resolver agora</strong>. Só colocar para fora já alivia. Depois, em cada item, escolha para onde ele vai no passo 2.</p>
+    <div id="items"></div>
+    <button type="button" class="add-btn" id="addItem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Adicionar item
+    </button>
+  </section>
+
+  <!-- PASSO 2 -->
+  <section class="panel" id="passo2" aria-labelledby="h-passo2">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">02</span>
+      <h2 id="h-passo2">Separar em três grupos</h2>
+    </div>
+    <p class="sec-intro">Nem tudo é para agora. O que você classificou no passo 1 aparece aqui automaticamente — e dá para mudar de grupo aqui mesmo, se mudar de ideia.</p>
+
+    <div class="triage">
+      <div class="group urgent">
+        <div class="group-head"><span class="gdot" aria-hidden="true"></span><h3>Urgente e importante</h3><span class="count" id="count-urgente">0</span></div>
+        <p class="hint">Prazo curto e peso grande: prova chegando, entrega do trabalho. É daqui que saem os primeiros blocos.</p>
+        <div class="group-items" id="group-urgente"></div>
+      </div>
+      <div class="group important">
+        <div class="group-head"><span class="gdot" aria-hidden="true"></span><h3>Importante, não urgente</h3><span class="count" id="count-importante">0</span></div>
+        <p class="hint">Precisa ser feito, mas dá para programar: revisar uma matéria, adiantar um trabalho.</p>
+        <div class="group-items" id="group-importante"></div>
+      </div>
+      <div class="group later">
+        <div class="group-head"><span class="gdot" aria-hidden="true"></span><h3>Pode esperar</h3><span class="count" id="count-esperar">0</span></div>
+        <p class="hint">Não é agora — e está tudo bem. Fica guardado aqui para a cabeça parar de repetir.</p>
+        <div class="group-items" id="group-esperar"></div>
+      </div>
+    </div>
+    <p class="unclassified" id="unclassified" role="status"></p>
+
+    <div class="priorities">
+      <h3>Suas 3 prioridades da semana</h3>
+      <p>Se só três coisas avançarem, quais fazem a semana valer a pena? Toque no campo para escolher da sua lista ou escreva livre.</p>
+      <datalist id="priorityOptions"></datalist>
+      <div class="priority-grid">
+        <div class="priority"><span class="pn" aria-hidden="true">1</span><input id="priority1" type="text" list="priorityOptions" placeholder="Prioridade 1" aria-label="Prioridade 1" autocomplete="off"></div>
+        <div class="priority"><span class="pn" aria-hidden="true">2</span><input id="priority2" type="text" list="priorityOptions" placeholder="Prioridade 2" aria-label="Prioridade 2" autocomplete="off"></div>
+        <div class="priority"><span class="pn" aria-hidden="true">3</span><input id="priority3" type="text" list="priorityOptions" placeholder="Prioridade 3" aria-label="Prioridade 3" autocomplete="off"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 3 -->
+  <section class="panel" id="passo3" aria-labelledby="h-passo3">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">03</span>
+      <h2 id="h-passo3">Blocos da semana</h2>
+    </div>
+    <p class="sec-intro">Em vez de “estudar o dia todo”: blocos de <strong>40 a 50 minutos, um assunto só</strong>, com pausa no meio. Terminou, marca como feito e vê o progresso. Escolha o dia:</p>
+
+    <div class="days" id="days" role="group" aria-label="Dia da semana"></div>
+    <div class="day-title"><h3 id="dayName">Segunda-feira</h3><span id="dayHint"></span></div>
+    <div id="blocks"></div>
+    <button type="button" class="add-btn" id="addBlock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Adicionar bloco neste dia
+    </button>
+    <div class="progress-line">
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 de 0 blocos feitos</span>
+    </div>
+  </section>
+
+  <!-- DESCANSO -->
+  <section class="panel" aria-labelledby="h-descanso">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">04</span>
+      <h2 id="h-descanso">Sono, pausas e respiro</h2>
+    </div>
+    <p class="sec-intro">Descanso também entra na lista — sem ele, o cansaço acumula e tudo parece maior do que é.</p>
+    <div class="rest-grid">
+      <div>
+        <label for="sleepGoal">Meta de sono por noite</label>
+        <input id="sleepGoal" type="text" placeholder="Ex.: 7 horas" autocomplete="off">
+      </div>
+      <div>
+        <label for="sleepTime">Horário de dormir</label>
+        <input id="sleepTime" type="time">
+      </div>
+      <div>
+        <label for="wakeTime">Horário de acordar</label>
+        <input id="wakeTime" type="time">
+      </div>
+      <div class="wide">
+        <label for="breakPlan">Pausa que vou respeitar entre blocos</label>
+        <input id="breakPlan" type="text" placeholder="Ex.: 10 min longe do celular" autocomplete="off">
+        <div class="chips" aria-label="Sugestões de pausa">
+          <button type="button" class="chip" data-break="Beber água e alongar">Água e alongar</button>
+          <button type="button" class="chip" data-break="Caminhar um pouco">Caminhar</button>
+          <button type="button" class="chip" data-break="Lanche sem celular">Lanche sem celular</button>
+          <button type="button" class="chip" data-break="Respirar fundo por 2 minutos">Respirar</button>
+        </div>
+      </div>
+      <div>
+        <label for="freeTime">Tempo sem obrigação</label>
+        <input id="freeTime" type="text" placeholder="Ex.: sábado à tarde" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <!-- REVISÃO -->
+  <section class="panel" aria-labelledby="h-revisao">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">05</span>
+      <h2 id="h-revisao">Revisão da semana</h2>
+    </div>
+    <p class="sec-intro">No fim da semana, dois minutos aqui valem mais que se cobrar. O que você aprender entra na lista da semana que vem.</p>
+    <div class="review-grid">
+      <div>
+        <label for="reviewWorked">O que funcionou</label>
+        <textarea id="reviewWorked" rows="3" placeholder="Ex.: estudar logo depois do trabalho rendeu mais"></textarea>
+      </div>
+      <div>
+        <label for="reviewAdjust">O que ajustar</label>
+        <textarea id="reviewAdjust" rows="3" placeholder="Ex.: blocos de 50 min à noite são longos demais"></textarea>
+      </div>
+      <div>
+        <label for="reviewLighten">Uma coisa para deixar mais leve</label>
+        <textarea id="reviewLighten" rows="3" placeholder="Ex.: pedir ajuda com uma tarefa de casa"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <p class="closing"><strong>Você não precisa dar conta de tudo ao mesmo tempo.</strong><br>Precisa só do próximo bloco — e de uma pausa depois dele.</p>
+  <div class="clear-row">
+    <button type="button" class="clear-btn" id="clearBtn">Limpar tudo e começar outra semana</button>
+  </div>
+</main>
+
+<div class="actionbar">
+  <p>Esta página não guarda a lista sozinha: baixe ou copie antes de fechar para não perder o que preencheu.</p>
+  <div class="action-btns">
+    <button type="button" class="btn btn-ghost" id="copyBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copiar
+    </button>
+    <button type="button" class="btn btn-primary" id="downloadBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+      Baixar lista
+    </button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GROUPS = {
+    "": "Ainda não classificado",
+    "urgente": "Urgente e importante",
+    "importante": "Importante, não urgente",
+    "esperar": "Pode esperar"
+  };
+  var AREAS = ["", "Trabalho", "Faculdade", "Casa", "Saúde", "Pessoal", "Outro"];
+  var PESOS = ["", "Leve", "Médio", "Pesado"];
+  var DAYS = [
+    {short:"Seg", full:"Segunda-feira"},
+    {short:"Ter", full:"Terça-feira"},
+    {short:"Qua", full:"Quarta-feira"},
+    {short:"Qui", full:"Quinta-feira"},
+    {short:"Sex", full:"Sexta-feira"},
+    {short:"Sáb", full:"Sábado"},
+    {short:"Dom", full:"Domingo"}
+  ];
+  var DURATIONS = ["40 min", "45 min", "50 min", "30 min", "60 min"];
+
+  var items = [];
+  var blocksByDay = {};
+  var currentDay = 0;
+  var nextId = 1;
+
+  var itemsEl = document.getElementById("items");
+  var blocksEl = document.getElementById("blocks");
+  var daysEl = document.getElementById("days");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+  }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function trashSvg(){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+  }
+  function makeSelect(options, value, labelText){
+    var wrap = el("div");
+    var lab = el("label", null, labelText);
+    var sel = el("select");
+    options.forEach(function(opt){
+      var o = el("option", null, opt === "" ? "—" : opt);
+      o.value = opt;
+      sel.appendChild(o);
+    });
+    sel.value = value || "";
+    lab.appendChild(sel);
+    wrap.appendChild(lab);
+    return {wrap: wrap, select: sel};
+  }
+
+  /* ---------- passo 1: itens ---------- */
+  function addItem(focus){
+    var item = {id: nextId++, text:"", area:"", prazo:"", peso:"", grupo:""};
+    items.push(item);
+
+    var row = el("div", "item-row");
+    row.dataset.id = item.id;
+
+    var top = el("div", "item-top");
+    var textWrap = el("div");
+    var textLab = el("label", null, "O que está pesando?");
+    var textInput = el("textarea");
+    textInput.rows = 2;
+    textInput.placeholder = "Ex.: prova de Cálculo, relatório do trabalho…";
+    textInput.setAttribute("autocomplete", "off");
+    textLab.appendChild(textInput);
+    textWrap.appendChild(textLab);
+
+    var removeBtn = el("button", "icon-btn");
+    removeBtn.type = "button";
+    removeBtn.innerHTML = trashSvg();
+    removeBtn.setAttribute("aria-label", "Remover item");
+    removeBtn.style.marginTop = "26px";
+    top.appendChild(textWrap);
+    top.appendChild(removeBtn);
+    row.appendChild(top);
+
+    var grid = el("div", "item-grid");
+    var areaSel = makeSelect(AREAS, "", "Área");
+    var prazoWrap = el("div");
+    var prazoLab = el("label", null, "Prazo");
+    var prazoInput = el("input");
+    prazoInput.type = "text";
+    prazoInput.placeholder = "Ex.: sexta";
+    prazoInput.setAttribute("autocomplete", "off");
+    prazoLab.appendChild(prazoInput);
+    prazoWrap.appendChild(prazoLab);
+    var pesoSel = makeSelect(PESOS, "", "Peso");
+    var grupoWrap = el("div");
+    var grupoLab = el("label", null, "Para onde vai?");
+    var grupoSel = el("select");
+    Object.keys(GROUPS).forEach(function(key){
+      var o = el("option", null, GROUPS[key]);
+      o.value = key;
+      grupoSel.appendChild(o);
+    });
+    grupoLab.appendChild(grupoSel);
+    grupoWrap.appendChild(grupoLab);
+
+    grid.appendChild(areaSel.wrap);
+    grid.appendChild(prazoWrap);
+    grid.appendChild(pesoSel.wrap);
+    grid.appendChild(grupoWrap);
+    row.appendChild(grid);
+    itemsEl.appendChild(row);
+
+    textInput.addEventListener("input", function(){ item.text = textInput.value; updateTriage(); });
+    areaSel.select.addEventListener("change", function(){ item.area = areaSel.select.value; updateTriage(); });
+    prazoInput.addEventListener("input", function(){ item.prazo = prazoInput.value; updateTriage(); });
+    pesoSel.select.addEventListener("change", function(){ item.peso = pesoSel.select.value; updateTriage(); });
+    grupoSel.addEventListener("change", function(){ item.grupo = grupoSel.value; updateTriage(); });
+    removeBtn.addEventListener("click", function(){
+      items = items.filter(function(i){ return i.id !== item.id; });
+      row.remove();
+      if (!items.length) addItem(false);
+      updateTriage();
+    });
+
+    item._grupoSelect = grupoSel;
+    if (focus) textInput.focus();
+    return item;
+  }
+
+  /* ---------- passo 2: triagem ---------- */
+  function metaLine(item){
+    var parts = [];
+    if (item.area) parts.push(item.area);
+    if (item.prazo.trim()) parts.push("prazo: " + item.prazo.trim());
+    if (item.peso) parts.push("peso " + item.peso.toLowerCase());
+    return parts.join(" · ");
+  }
+  function updateTriage(){
+    ["urgente", "importante", "esperar"].forEach(function(key){
+      var container = document.getElementById("group-" + key);
+      var list = items.filter(function(i){ return i.grupo === key && i.text.trim(); });
+      document.getElementById("count-" + key).textContent = list.length;
+      container.innerHTML = "";
+      if (!list.length){
+        container.appendChild(el("p", "group-empty", "Nada aqui ainda. Classifique um item no passo 1 para ele aparecer neste grupo."));
+        return;
+      }
+      list.forEach(function(item){
+        var card = el("div", "group-item");
+        card.appendChild(el("p", "t", item.text.trim()));
+        var meta = metaLine(item);
+        if (meta) card.appendChild(el("p", "meta", meta));
+        var sel = el("select");
+        sel.setAttribute("aria-label", "Mudar de grupo: " + item.text.trim());
+        Object.keys(GROUPS).forEach(function(k){
+          var o = el("option", null, GROUPS[k]);
+          o.value = k;
+          sel.appendChild(o);
+        });
+        sel.value = item.grupo;
+        sel.addEventListener("change", function(){
+          item.grupo = sel.value;
+          if (item._grupoSelect) item._grupoSelect.value = sel.value;
+          updateTriage();
+        });
+        card.appendChild(sel);
+        container.appendChild(card);
+      });
+    });
+
+    var pending = items.filter(function(i){ return i.text.trim() && !i.grupo; }).length;
+    var note = document.getElementById("unclassified");
+    if (pending){
+      note.textContent = pending === 1
+        ? "Falta classificar 1 item do passo 1. Escolha o grupo dele para a cabeça poder descansar."
+        : "Faltam classificar " + pending + " itens do passo 1. Escolha o grupo de cada um para a cabeça poder descansar.";
+      note.classList.add("show");
+    } else {
+      note.classList.remove("show");
+    }
+
+    var dl = document.getElementById("priorityOptions");
+    dl.innerHTML = "";
+    items.forEach(function(i){
+      if (i.text.trim()){
+        var o = el("option");
+        o.value = i.text.trim();
+        dl.appendChild(o);
+      }
+    });
+  }
+
+  /* ---------- passo 3: blocos ---------- */
+  DAYS.forEach(function(_, idx){ blocksByDay[idx] = []; });
+
+  function newBlock(dayIdx){
+    var block = {id: nextId++, time:"", duration:"40 min", task:"", pause:"", done:false};
+    blocksByDay[dayIdx].push(block);
+    return block;
+  }
+  function filledBlocks(dayIdx){
+    return blocksByDay[dayIdx].filter(function(b){ return b.task.trim(); });
+  }
+  function renderDays(){
+    daysEl.innerHTML = "";
+    DAYS.forEach(function(day, idx){
+      var filled = filledBlocks(idx);
+      var done = filled.filter(function(b){ return b.done; }).length;
+      var btn = el("button", "day-btn");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", idx === currentDay ? "true" : "false");
+      btn.setAttribute("aria-label", day.full + (filled.length ? ", " + done + " de " + filled.length + " blocos feitos" : ""));
+      btn.appendChild(document.createTextNode(day.short));
+      btn.appendChild(el("small", null, filled.length ? done + "/" + filled.length : "—"));
+      btn.addEventListener("click", function(){
+        currentDay = idx;
+        renderDays();
+        renderBlocks();
+      });
+      daysEl.appendChild(btn);
+    });
+  }
+  function updateProgress(){
+    var total = 0, done = 0;
+    DAYS.forEach(function(_, idx){
+      var filled = filledBlocks(idx);
+      total += filled.length;
+      done += filled.filter(function(b){ return b.done; }).length;
+    });
+    document.getElementById("progressText").textContent = done + " de " + total + (total === 1 ? " bloco feito" : " blocos feitos");
+    document.getElementById("progressFill").style.width = total ? Math.round(done / total * 100) + "%" : "0";
+    var filledToday = filledBlocks(currentDay);
+    document.getElementById("dayHint").textContent = filledToday.length
+      ? filledToday.filter(function(b){ return b.done; }).length + " de " + filledToday.length + " feitos neste dia"
+      : "Nenhum bloco preenchido ainda — comece pelo mais urgente.";
+  }
+  function renderBlocks(){
+    document.getElementById("dayName").textContent = DAYS[currentDay].full;
+    blocksEl.innerHTML = "";
+    blocksByDay[currentDay].forEach(function(block){
+      var card = el("div", "block" + (block.done ? " done" : ""));
+
+      var top = el("div", "block-top");
+      var timeWrap = el("div");
+      var timeLab = el("label", null, "Horário");
+      var timeInput = el("input");
+      timeInput.type = "time";
+      timeInput.value = block.time;
+      timeLab.appendChild(timeInput);
+      timeWrap.appendChild(timeLab);
+
+      var durSel = makeSelect(DURATIONS, block.duration, "Duração");
+
+      var removeBtn = el("button", "icon-btn");
+      removeBtn.type = "button";
+      removeBtn.innerHTML = trashSvg();
+      removeBtn.setAttribute("aria-label", "Remover bloco");
+      removeBtn.style.marginTop = "26px";
+
+      top.appendChild(timeWrap);
+      top.appendChild(durSel.wrap);
+      top.appendChild(removeBtn);
+      card.appendChild(top);
+
+      var grid = el("div", "block-grid");
+      var taskWrap = el("div");
+      var taskLab = el("label", null, "Tarefa do bloco (uma só)");
+      var taskInput = el("input", "task-input");
+      taskInput.type = "text";
+      taskInput.placeholder = "Ex.: revisar lista de exercícios de Álgebra";
+      taskInput.value = block.task;
+      taskInput.setAttribute("autocomplete", "off");
+      taskLab.appendChild(taskInput);
+      taskWrap.appendChild(taskLab);
+
+      var pauseWrap = el("div");
+      var pauseLab = el("label", null, "Pausa depois");
+      var pauseInput = el("input");
+      pauseInput.type = "text";
+      pauseInput.placeholder = "Ex.: 10 min, água e alongar";
+      pauseInput.value = block.pause;
+      pauseInput.setAttribute("autocomplete", "off");
+      pauseLab.appendChild(pauseInput);
+      pauseWrap.appendChild(pauseLab);
+
+      var doneBtn = el("button", "done-btn");
+      doneBtn.type = "button";
+      doneBtn.setAttribute("aria-pressed", block.done ? "true" : "false");
+      doneBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' + (block.done ? "Feito" : "Marcar feito");
+
+      grid.appendChild(taskWrap);
+      grid.appendChild(pauseWrap);
+      grid.appendChild(doneBtn);
+      card.appendChild(grid);
+      blocksEl.appendChild(card);
+
+      timeInput.addEventListener("input", function(){ block.time = timeInput.value; });
+      durSel.select.addEventListener("change", function(){ block.duration = durSel.select.value; });
+      taskInput.addEventListener("input", function(){ block.task = taskInput.value; renderDays(); updateProgress(); });
+      pauseInput.addEventListener("input", function(){ block.pause = pauseInput.value; });
+      doneBtn.addEventListener("click", function(){
+        block.done = !block.done;
+        renderBlocks();
+        renderDays();
+        updateProgress();
+        if (block.done && block.task.trim()) toast("Bloco feito. Agora a pausa — ela faz parte do plano.");
+      });
+      removeBtn.addEventListener("click", function(){
+        blocksByDay[currentDay] = blocksByDay[currentDay].filter(function(b){ return b.id !== block.id; });
+        if (!blocksByDay[currentDay].length) newBlock(currentDay);
+        renderBlocks();
+        renderDays();
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+
+  /* ---------- exportar ---------- */
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function buildText(){
+    var lines = [];
+    lines.push("LISTA DE ORGANIZAÇÃO DA ROTINA");
+    var start = val("weekStart"), end = val("weekEnd");
+    if (start || end) lines.push("Semana: " + (start || "?") + " a " + (end || "?"));
+    if (val("weekPhrase")) lines.push("Frase da semana: " + val("weekPhrase"));
+    lines.push("");
+
+    lines.push("1) TIRAR TUDO DA CABEÇA");
+    var filled = items.filter(function(i){ return i.text.trim(); });
+    if (!filled.length) lines.push("- (em branco)");
+    filled.forEach(function(i){
+      var meta = metaLine(i);
+      lines.push("- " + i.text.trim() + (meta ? " (" + meta + ")" : "") + " [" + GROUPS[i.grupo] + "]");
+    });
+    lines.push("");
+
+    lines.push("2) SEPARAR EM TRÊS GRUPOS");
+    [["urgente","Urgente e importante"],["importante","Importante, não urgente"],["esperar","Pode esperar"]].forEach(function(pair){
+      lines.push(pair[1] + ":");
+      var list = filled.filter(function(i){ return i.grupo === pair[0]; });
+      if (!list.length) lines.push("  - (nada)");
+      list.forEach(function(i){ lines.push("  - " + i.text.trim()); });
+    });
+    var pending = filled.filter(function(i){ return !i.grupo; });
+    if (pending.length){
+      lines.push("Ainda não classificado:");
+      pending.forEach(function(i){ lines.push("  - " + i.text.trim()); });
+    }
+    lines.push("");
+    lines.push("Prioridades da semana:");
+    [1,2,3].forEach(function(n){
+      lines.push(n + ". " + (val("priority" + n) || "(em branco)"));
+    });
+    lines.push("");
+
+    lines.push("3) BLOCOS DA SEMANA");
+    DAYS.forEach(function(day, idx){
+      lines.push(day.full + ":");
+      var list = filledBlocks(idx);
+      if (!list.length) lines.push("  - (sem blocos)");
+      list.forEach(function(b){
+        var parts = [];
+        if (b.time) parts.push(b.time);
+        parts.push(b.duration);
+        parts.push(b.task.trim());
+        if (b.pause.trim()) parts.push("pausa: " + b.pause.trim());
+        lines.push("  [" + (b.done ? "x" : " ") + "] " + parts.join(" · "));
+      });
+    });
+    lines.push("");
+
+    lines.push("4) SONO, PAUSAS E RESPIRO");
+    if (val("sleepGoal")) lines.push("Meta de sono: " + val("sleepGoal"));
+    if (val("sleepTime")) lines.push("Dormir às: " + val("sleepTime"));
+    if (val("wakeTime")) lines.push("Acordar às: " + val("wakeTime"));
+    if (val("breakPlan")) lines.push("Pausa entre blocos: " + val("breakPlan"));
+    if (val("freeTime")) lines.push("Tempo sem obrigação: " + val("freeTime"));
+    lines.push("");
+
+    lines.push("5) REVISÃO DA SEMANA");
+    lines.push("O que funcionou: " + (val("reviewWorked") || "(em branco)"));
+    lines.push("O que ajustar: " + (val("reviewAdjust") || "(em branco)"));
+    lines.push("Uma coisa para deixar mais leve: " + (val("reviewLighten") || "(em branco)"));
+    lines.push("");
+    lines.push("Um bloco de cada vez. O resto espera na lista.");
+    return lines.join("\n");
+  }
+
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    var blob = new Blob([buildText()], {type: "text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "lista-organizacao-rotina.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast("Lista baixada. Guarde o arquivo onde você encontra fácil.");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var text = buildText();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      toast(ok ? "Lista copiada. Cole onde quiser guardar." : "Não consegui copiar aqui — use o botão Baixar lista.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast("Lista copiada. Cole onde quiser guardar.");
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ---------- limpar ---------- */
+  var clearBtn = document.getElementById("clearBtn");
+  var clearArmed = false, clearTimer = null;
+  clearBtn.addEventListener("click", function(){
+    if (!clearArmed){
+      clearArmed = true;
+      clearBtn.textContent = "Toque de novo para apagar tudo";
+      clearBtn.classList.add("confirm");
+      clearTimer = setTimeout(function(){
+        clearArmed = false;
+        clearBtn.textContent = "Limpar tudo e começar outra semana";
+        clearBtn.classList.remove("confirm");
+      }, 4000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    clearBtn.textContent = "Limpar tudo e começar outra semana";
+    clearBtn.classList.remove("confirm");
+    items = [];
+    itemsEl.innerHTML = "";
+    DAYS.forEach(function(_, idx){ blocksByDay[idx] = []; newBlock(idx); newBlock(idx); });
+    ["weekStart","weekEnd","weekPhrase","priority1","priority2","priority3",
+     "sleepGoal","sleepTime","wakeTime","breakPlan","freeTime",
+     "reviewWorked","reviewAdjust","reviewLighten"].forEach(function(id){
+      document.getElementById(id).value = "";
+    });
+    for (var i = 0; i < 4; i++) addItem(false);
+    updateTriage();
+    renderDays();
+    renderBlocks();
+    window.scrollTo({top: 0, behavior: "smooth"});
+    toast("Lista limpa. Semana nova, um bloco de cada vez.");
+  });
+
+  /* ---------- chips de pausa ---------- */
+  document.querySelectorAll("[data-break]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      document.getElementById("breakPlan").value = chip.getAttribute("data-break");
+      toast("Pausa definida: " + chip.getAttribute("data-break") + ".");
+    });
+  });
+
+  document.getElementById("addItem").addEventListener("click", function(){ addItem(true); updateTriage(); });
+  document.getElementById("addBlock").addEventListener("click", function(){
+    newBlock(currentDay);
+    renderBlocks();
+    var inputs = blocksEl.querySelectorAll(".task-input");
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  });
+
+  /* ---------- início ---------- */
+  for (var i = 0; i < 4; i++) addItem(false);
+  DAYS.forEach(function(_, idx){ newBlock(idx); newBlock(idx); });
+  updateTriage();
+  renderDays();
+  renderBlocks();
+})();
+</script>
+</body>
+</html>
