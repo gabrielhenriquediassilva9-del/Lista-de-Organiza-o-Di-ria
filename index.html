@@ -378,10 +378,10 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px 0}
       <h2>📱 Notificações no celular</h2>
       <p class="muted" style="margin-top:0">Para o lembrete chegar <strong>mesmo com o navegador fechado</strong>, a Minha Rotina usa o <strong>ntfy</strong> — gratuito, sem conta e sem cadastro. Você instala o app ntfy uma vez, assina o seu tópico secreto abaixo, e os lembretes das suas tarefas chegam como notificação no celular. Ao tocar nela, a Minha Rotina abre.</p>
       <div class="note-box" style="margin:0 0 12px">
-        <p>⚠️ Mudança de servidor — leia antes de testar</p>
+        <p>🔔 A mensagem chega no app, mas o banner não aparece?</p>
         <ul>
-          <li>Em 16/12/2026 o servidor oficial <em>ntfy.sh</em> passou a <strong>bloquear envios feitos a partir de outros sites</strong> (medida contra abusos). Foi isso que fez o teste falhar — não era a sua internet. <a href="https://blog.ntfy.sh/2026/12/16/abuse-cross-site-publishing/" target="_blank" rel="noopener">Anúncio oficial do ntfy</a></li>
-          <li>Agora os envios vão pelo servidor público <strong>ntfy.adminforge.de</strong>. Se você já tinha assinado o tópico no <em>ntfy.sh</em>, <strong>assine de novo</strong> seguindo o passo 3 abaixo (com o novo servidor) — a assinatura antiga pode ser apagada no app ntfy.</li>
+          <li>Cada servidor público da comunidade pode ou não <strong>acordar o iPhone</strong> para mostrar o banner — isso depende do servidor, não das suas permissões. Se num servidor a mensagem só aparece ao abrir o app ntfy, <strong>troque para o próximo da lista</strong> no passo 2, assine o <strong>mesmo tópico</strong> nele (passo 3) e envie um teste de novo.</li>
+          <li>O servidor oficial <em>ntfy.sh</em> não está na lista: desde 16/12/2026 ele <strong>bloqueia envios feitos a partir de outros sites</strong>. <a href="https://blog.ntfy.sh/2026/12/16/abuse-cross-site-publishing/" target="_blank" rel="noopener">Anúncio oficial do ntfy</a></li>
         </ul>
       </div>
       <ol class="steps">
@@ -391,20 +391,28 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px 0}
             <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">▶ ntfy no Google Play (Android)</a>
           </span>
         </li>
-        <li>Copie o seu tópico secreto e o endereço do servidor:
+        <li>Escolha o servidor (comece pelo primeiro da lista) e copie o seu tópico secreto e o endereço dele:
+          <span class="topic-row">
+            <select id="ntfyServerSelect" aria-label="Servidor ntfy" style="flex:1;min-width:220px">
+              <option value="https://ntfy.hostux.net">1. ntfy.hostux.net — comece por este</option>
+              <option value="https://push.tchncs.de">2. push.tchncs.de</option>
+              <option value="https://ntfy.tedomum.net">3. ntfy.tedomum.net</option>
+              <option value="https://ntfy.adminforge.de">4. ntfy.adminforge.de</option>
+            </select>
+          </span>
           <span class="topic-row">
             <input type="text" id="ntfyTopic" readonly aria-label="Seu tópico secreto do ntfy" autocomplete="off" spellcheck="false">
             <button class="btn secondary" id="ntfyCopy" type="button">Copiar tópico</button>
           </span>
           <span class="topic-row">
-            <input type="text" id="ntfyServer" readonly value="https://ntfy.adminforge.de" aria-label="Servidor ntfy usado pela Minha Rotina" autocomplete="off" spellcheck="false">
+            <input type="text" id="ntfyServer" readonly value="https://ntfy.hostux.net" aria-label="Endereço do servidor ntfy escolhido" autocomplete="off" spellcheck="false">
             <button class="btn secondary" id="ntfyCopyServer" type="button">Copiar servidor</button>
           </span>
         </li>
-        <li>Abra o app ntfy, toque em <strong>＋</strong> (assinar / subscribe), cole o tópico exatamente como está — só o tópico, sem endereço na frente. Depois ligue a opção <strong>“Use another server”</strong> (usar outro servidor), cole o endereço <strong>https://ntfy.adminforge.de</strong> no campo do servidor e confirme. Na lista do app deve aparecer <em>ntfy.adminforge.de/minha-rotina-…</em></li>
-        <li>Volte aqui e envie um teste. Se a notificação chegar no celular, está tudo funcionando.</li>
+        <li>Abra o app ntfy, toque em <strong>＋</strong> (assinar / subscribe), cole o tópico exatamente como está — só o tópico, sem endereço na frente. Depois ligue a opção <strong>“Use another server”</strong> (usar outro servidor), cole o endereço <strong class="ntfy-server-url">https://ntfy.hostux.net</strong> no campo do servidor e confirme. Na lista do app deve aparecer <em><span class="ntfy-server-host">ntfy.hostux.net</span>/minha-rotina-…</em></li>
+        <li>Volte aqui, marque a autorização abaixo e envie um teste <strong>com a tela bloqueada</strong>. Se o banner aparecer, esse servidor funciona — deixe ele escolhido. Se a mensagem só aparecer dentro do app ntfy, volte ao passo 2, escolha o próximo servidor da lista, assine o mesmo tópico nele e teste de novo.</li>
       </ol>
-      <label class="row" style="font-size:15px;color:var(--ink);margin-top:14px"><input type="checkbox" id="ntfyConsent" style="width:22px;height:22px;flex:0 0 auto"> <span style="flex:1;min-width:200px"><strong>Autorizo o envio dos meus lembretes</strong> (título e horário da tarefa) pelo servidor público <strong>ntfy.adminforge.de</strong>, operado pela comunidade ntfy — é um operador diferente do ntfy.sh oficial e, como em qualquer servidor público, ele poderia registrar as mensagens. Sem marcar esta opção, <strong>nada é enviado</strong>.</span></label>
+      <label class="row" style="font-size:15px;color:var(--ink);margin-top:14px"><input type="checkbox" id="ntfyConsent" style="width:22px;height:22px;flex:0 0 auto"> <span style="flex:1;min-width:200px"><strong>Autorizo o envio dos meus lembretes</strong> (título e horário da tarefa) pelo servidor público <strong class="ntfy-server-host">ntfy.hostux.net</strong>, operado pela comunidade ntfy — é um operador diferente do ntfy.sh oficial e, como em qualquer servidor público, ele poderia registrar as mensagens. Ao trocar de servidor, esta autorização precisa ser marcada de novo para o novo servidor. Sem marcar, <strong>nada é enviado</strong>.</span></label>
       <div class="row" style="margin-top:12px">
         <button class="btn" id="ntfyTest" type="button">Enviar teste agora</button>
         <button class="btn secondary" id="ntfySyncNow" type="button">Sincronizar lembretes agora</button>
@@ -419,7 +427,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px 0}
           <li><strong>Agendamento máximo de 3 dias</strong> (limite do ntfy). Abrir a Minha Rotina renova a janela; se ficar mais de 3 dias sem abrir, os lembretes param até você abrir de novo.</li>
           <li><strong>Lembrete já agendado não é cancelado</strong> ao editar, concluir ou excluir a tarefa — ele ainda pode chegar no horário antigo. Mudanças valem para os próximos agendamentos.</li>
           <li>A notificação chega <strong>pelo app ntfy</strong> (com o nome e o ícone dele), não pela Minha Rotina. Tocar nela abre este app.</li>
-          <li>O tópico é a sua senha: quem souber o nome pode receber e enviar avisos nele. Não compartilhe. O título da tarefa passa pelo servidor público <em>ntfy.adminforge.de</em> (servidor da comunidade, listado na documentação oficial do ntfy) para virar notificação — como em qualquer servidor público, quem o opera poderia registrar as mensagens.</li>
+          <li>O tópico é a sua senha: quem souber o nome pode receber e enviar avisos nele. Não compartilhe. O título da tarefa passa pelo servidor público escolhido (<em class="ntfy-server-host">ntfy.hostux.net</em>, servidor da comunidade) para virar notificação — como em qualquer servidor público, quem o opera poderia registrar as mensagens.</li>
+          <li>Trocar de servidor <strong>não cancela</strong> lembretes já agendados no servidor anterior — eles ainda podem chegar por lá. Se quiser, apague a assinatura antiga no app ntfy.</li>
           <li>O tópico fica salvo neste aparelho e não vai no backup em JSON. Ao trocar de celular, copie o mesmo tópico ou gere um novo e assine de novo no app ntfy.</li>
         </ul>
       </div>
@@ -1145,25 +1154,58 @@ setInterval(checkReminders,30000);
    de uma página de outro site — medida antiabuso anunciada em
    https://blog.ntfy.sh/2026/12/16/abuse-cross-site-publishing/ — então
    publicar direto do navegador para o ntfy.sh não funciona mais, com
-   nenhum header ou modo de fetch. Usamos o ntfy.adminforge.de, servidor
-   público da comunidade listado na documentação oficial do ntfy, que
-   aceita publicação do navegador (CORS liberado) e agendamento; a
-   entrega instantânea no iPhone continua via relay do ntfy.sh, como em
-   qualquer servidor ntfy alternativo. */
-var NTFY_SERVER="https://ntfy.adminforge.de";
+   nenhum header ou modo de fetch. Usamos servidores públicos da
+   comunidade, escolhidos pelo usuário na tela: nem todo servidor
+   alternativo acorda o iPhone (relay de push), então a lista permite
+   testar um a um até o banner aparecer. Padrão: ntfy.hostux.net. */
+var NTFY_SERVERS=[
+  "https://ntfy.hostux.net",
+  "https://push.tchncs.de",
+  "https://ntfy.tedomum.net",
+  "https://ntfy.adminforge.de"
+];
+var NTFY_DEFAULT_SERVER=NTFY_SERVERS[0];
 var NTFY_TOPIC_KEY="minha-rotina-ntfy-topic";
 var NTFY_SENT_KEY="minha-rotina-ntfy-sent";
 var NTFY_ENABLED_KEY="minha-rotina-ntfy-enabled";
 var NTFY_SERVER_KEY="minha-rotina-ntfy-server";
+var NTFY_SERVER_CHOICE_KEY="minha-rotina-ntfy-server-choice";
 var NTFY_CONSENT_KEY="minha-rotina-ntfy-consent-adminforge";
+var NTFY_CONSENTS_KEY="minha-rotina-ntfy-consents";
 var NTFY_WINDOW_MS=72*60*60*1000;
 var ntfySyncing=false,ntfySyncTimer=null,ntfyRegenArmed=false;
-/* troca de servidor: lembretes marcados como agendados no servidor antigo
-   não valem no novo, então limpa o mapa para reagendar tudo */
+function ntfyServer(){
+  /* escolha explícita do usuário no seletor; sem ela, o padrão novo —
+     o servidor antigo gravado (adminforge) não prende quem já usava */
+  try{
+    var choice=localStorage.getItem(NTFY_SERVER_CHOICE_KEY);
+    if(NTFY_SERVERS.indexOf(choice)>=0)return choice;
+  }catch(e){}
+  return NTFY_DEFAULT_SERVER;
+}
+function ntfyServerHost(server){
+  return (server||ntfyServer()).replace(/^https?:\/\//,"");
+}
+function ntfySentKey(taskId,unix){
+  /* deduplicação por servidor + tópico + ocorrência: o mesmo lembrete
+     pode ser agendado uma vez em cada servidor testado, sem repetir
+     no mesmo servidor */
+  return ntfyServer()+"|"+ntfyTopic()+"|"+taskId+"|"+unix;
+}
+/* migração: agendamentos antigos foram gravados como "tarefa|unix" no
+   servidor anterior (NTFY_SERVER_KEY); reescreve no formato novo para
+   não reagendar em duplicidade se o usuário voltar àquele servidor */
 try{
-  if(localStorage.getItem(NTFY_SERVER_KEY)!==NTFY_SERVER){
-    localStorage.removeItem(NTFY_SENT_KEY);
-    localStorage.setItem(NTFY_SERVER_KEY,NTFY_SERVER);
+  var ntfyOldServer=localStorage.getItem(NTFY_SERVER_KEY);
+  var ntfyOldSent=JSON.parse(localStorage.getItem(NTFY_SENT_KEY)||"{}");
+  if(ntfyOldServer&&ntfyOldSent&&typeof ntfyOldSent==="object"){
+    var ntfyMigrated={},ntfyChanged=false;
+    Object.keys(ntfyOldSent).forEach(function(k){
+      if(k.indexOf("https://")===0){ntfyMigrated[k]=ntfyOldSent[k];return}
+      ntfyMigrated[ntfyOldServer+"|"+ntfyTopic()+"|"+k]=ntfyOldSent[k];
+      ntfyChanged=true;
+    });
+    if(ntfyChanged)localStorage.setItem(NTFY_SENT_KEY,JSON.stringify(ntfyMigrated));
   }
 }catch(e){}
 
@@ -1190,10 +1232,31 @@ function ntfyTopic(){
 function ntfyEnabled(){
   try{return localStorage.getItem(NTFY_ENABLED_KEY)!=="0"}catch(e){return true}
 }
+function ntfyConsents(){
+  try{
+    var map=JSON.parse(localStorage.getItem(NTFY_CONSENTS_KEY)||"{}");
+    return (map&&typeof map==="object")?map:{};
+  }catch(e){return {}}
+}
 function ntfyConsented(){
-  /* envio para o servidor da comunidade só com autorização explícita
-     marcada na tela; sem ela, nada sai deste aparelho */
-  try{return localStorage.getItem(NTFY_CONSENT_KEY)==="1"}catch(e){return false}
+  /* autorização explícita por servidor: marcar para um servidor não
+     autoriza os outros; sem ela, nada sai deste aparelho. A marcação
+     antiga do adminforge continua valendo só para ele. */
+  var server=ntfyServer();
+  if(ntfyConsents()[server]==="1")return true;
+  try{
+    return server==="https://ntfy.adminforge.de"
+      &&localStorage.getItem(NTFY_CONSENT_KEY)==="1";
+  }catch(e){return false}
+}
+function ntfySetConsent(checked){
+  var map=ntfyConsents();
+  map[ntfyServer()]=checked?"1":"0";
+  try{
+    localStorage.setItem(NTFY_CONSENTS_KEY,JSON.stringify(map));
+    if(ntfyServer()==="https://ntfy.adminforge.de")
+      localStorage.setItem(NTFY_CONSENT_KEY,checked?"1":"0");
+  }catch(e){}
 }
 function ntfySentMap(){
   try{
@@ -1230,7 +1293,8 @@ function ntfyPost(body,headers){
     timer=setTimeout(function(){controller.abort()},20000);
   }
   function clearTimer(){if(timer)clearTimeout(timer)}
-  return fetch(NTFY_SERVER+"/"+encodeURIComponent(ntfyTopic()),opts)
+  var server=ntfyServer();
+  return fetch(server+"/"+encodeURIComponent(ntfyTopic()),opts)
   .then(function(res){
     clearTimer();
     if(res.ok)return res;
@@ -1250,9 +1314,9 @@ function ntfyPost(body,headers){
   },function(err){
     clearTimer();
     if(err&&err.name==="AbortError")
-      throw new Error("o servidor ntfy ("+NTFY_SERVER+") não respondeu em 20 segundos");
+      throw new Error("o servidor ntfy ("+server+") não respondeu em 20 segundos");
     /* TypeError aqui é rede fora do ar, DNS, ou bloqueio de CORS do servidor */
-    throw new Error("não consegui alcançar o servidor ntfy ("+NTFY_SERVER+")"
+    throw new Error("não consegui alcançar o servidor ntfy ("+server+")"
       +" — sem internet, servidor fora do ar ou bloqueio do navegador"
       +(err&&err.message?" ["+err.message+"]":""));
   });
@@ -1294,8 +1358,8 @@ function syncNtfyReminders(manual){
     return Promise.resolve();
   }
   if(!ntfyConsented()){
-    ntfySetStatus("Envio pausado: marque a autorização acima para os lembretes irem pelo servidor ntfy.adminforge.de. Sem ela, nada sai deste aparelho.");
-    if(manual)toast("Marque a autorização do servidor ntfy.adminforge.de para enviar.");
+    ntfySetStatus("Envio pausado: marque a autorização acima para os lembretes irem pelo servidor "+ntfyServerHost()+". Sem ela, nada sai deste aparelho.");
+    if(manual)toast("Marque a autorização do servidor "+ntfyServerHost()+" para enviar.");
     return Promise.resolve();
   }
   if(!ntfyEnabled()){
@@ -1305,7 +1369,7 @@ function syncNtfyReminders(manual){
   var occurrences=ntfyOccurrences();
   var sent=ntfySentMap();
   var pending=occurrences.filter(function(o){
-    return !sent[o.task.id+"|"+o.unix];
+    return !sent[ntfySentKey(o.task.id,o.unix)];
   });
   if(!pending.length){
     var d=new Date();
@@ -1326,7 +1390,7 @@ function syncNtfyReminders(manual){
         +" — "+fmtBR(o.date);
       return ntfyPost(body,{"Tags":"bell","At":String(o.unix)})
         .then(function(){
-          sent[o.task.id+"|"+o.unix]=o.unix;
+          sent[ntfySentKey(o.task.id,o.unix)]=o.unix;
           ntfySaveSentMap(sent);
           done++;
         })
@@ -1355,7 +1419,15 @@ function renderNtfy(){
   var input=$("#ntfyTopic");
   if(input)input.value=ntfyTopic();
   var server=$("#ntfyServer");
-  if(server)server.value=NTFY_SERVER;
+  if(server)server.value=ntfyServer();
+  var select=$("#ntfyServerSelect");
+  if(select)select.value=ntfyServer();
+  document.querySelectorAll(".ntfy-server-host").forEach(function(el){
+    el.textContent=ntfyServerHost();
+  });
+  document.querySelectorAll(".ntfy-server-url").forEach(function(el){
+    el.textContent=ntfyServer();
+  });
   var toggle=$("#ntfyEnabled");
   if(toggle)toggle.checked=ntfyEnabled();
   var consent=$("#ntfyConsent");
@@ -1371,16 +1443,31 @@ function ntfyCopyText(text,input,label){
       function(){toast(label+" copiado ✓ Cole no app ntfy.")},fallback);
   }else fallback();
 }
+$("#ntfyServerSelect").addEventListener("change",function(){
+  if(NTFY_SERVERS.indexOf(this.value)<0)return;
+  try{
+    localStorage.setItem(NTFY_SERVER_CHOICE_KEY,this.value);
+    localStorage.setItem(NTFY_SERVER_KEY,this.value);
+  }catch(e){}
+  renderNtfy();
+  toast("Servidor trocado para "+ntfyServerHost()+" — assine o mesmo tópico nele.");
+  if(ntfyConsented()){
+    ntfySetStatus("Servidor "+ntfyServerHost()+" escolhido e já autorizado ✓ Assine o mesmo tópico nele no app ntfy (passo 3, “Use another server”) e envie um teste com a tela bloqueada. Os lembretes das próximas 72h estão sendo reagendados neste servidor.");
+    syncNtfyReminders(false);
+  }else{
+    ntfySetStatus("Servidor "+ntfyServerHost()+" escolhido. Para testar: 1) assine o mesmo tópico nele no app ntfy (passo 3, “Use another server”); 2) marque a autorização deste servidor, logo acima dos botões; 3) toque em “Enviar teste agora” com a tela bloqueada.");
+  }
+});
 $("#ntfyCopy").addEventListener("click",function(){
   ntfyCopyText(ntfyTopic(),$("#ntfyTopic"),"Tópico");
 });
 $("#ntfyCopyServer").addEventListener("click",function(){
-  ntfyCopyText(NTFY_SERVER,$("#ntfyServer"),"Servidor");
+  ntfyCopyText(ntfyServer(),$("#ntfyServer"),"Servidor");
 });
 $("#ntfyTest").addEventListener("click",function(){
   if(!ntfyConsented()){
-    toast("Marque a autorização do servidor ntfy.adminforge.de para enviar o teste.");
-    ntfySetStatus("Teste não enviado: falta marcar a autorização de envio pelo servidor ntfy.adminforge.de, logo acima dos botões.");
+    toast("Marque a autorização do servidor "+ntfyServerHost()+" para enviar o teste.");
+    ntfySetStatus("Teste não enviado: falta marcar a autorização de envio pelo servidor "+ntfyServerHost()+", logo acima dos botões.");
     return;
   }
   var btn=this;
@@ -1389,7 +1476,7 @@ $("#ntfyTest").addEventListener("click",function(){
     {"Tags":"white_check_mark"})
     .then(function(){
       toast("Teste enviado ✓ Confira a notificação no celular.");
-      ntfySetStatus("Teste enviado agora pelo servidor "+NTFY_SERVER+". Se não chegar em alguns segundos, confira no app ntfy se a assinatura é exatamente ntfy.adminforge.de/"+ntfyTopic()+" (passo 3, com “Use another server”) e se as notificações do ntfy estão permitidas.");
+      ntfySetStatus("Teste enviado agora pelo servidor "+ntfyServer()+". Se o banner não aparecer com a tela bloqueada, confira no app ntfy se a assinatura é exatamente "+ntfyServerHost()+"/"+ntfyTopic()+" (passo 3, com “Use another server”). Se a mensagem estiver lá dentro mas sem banner, esse servidor não acorda o iPhone: escolha o próximo da lista no passo 2, assine o mesmo tópico nele e teste de novo.");
     })
     .catch(function(err){
       toast("Não consegui enviar o teste: "+ntfyErrorText(err));
@@ -1421,9 +1508,9 @@ $("#ntfyRegen").addEventListener("click",function(){
   syncNtfyReminders(false);
 });
 $("#ntfyConsent").addEventListener("change",function(){
-  try{localStorage.setItem(NTFY_CONSENT_KEY,this.checked?"1":"0")}catch(e){}
+  ntfySetConsent(this.checked);
   if(this.checked){
-    ntfySetStatus("Autorizado ✓ Agora assine o tópico no app ntfy com o servidor ntfy.adminforge.de (passo 3) e envie um teste.");
+    ntfySetStatus("Autorizado ✓ Agora assine o tópico no app ntfy com o servidor "+ntfyServerHost()+" (passo 3) e envie um teste com a tela bloqueada.");
     syncNtfyReminders(false);
   }else{
     ntfySetStatus("Autorização retirada: nenhum lembrete novo será enviado. Lembretes já agendados no servidor ainda podem chegar (não dá para cancelá-los daqui).");
