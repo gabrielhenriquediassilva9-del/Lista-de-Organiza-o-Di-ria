@@ -3,1246 +3,1142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6f5e">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>Minha Rotina · organização pessoal</title>
-<meta name="claude:search" content="Aplicativo de organização pessoal em português: painel Hoje, tarefas separadas por urgência, blocos de estudo e trabalho por dia da semana, hábitos e revisão semanal. Parecido com um planner semanal ou to-do list. Os dados ficam salvos no próprio aparelho.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#e9f0ee;
-    --grid:rgba(15,76,76,.07);
-    --panel:#ffffff;
-    --panel-2:#f4f8f7;
-    --ink:#14201f;
-    --muted:#5b6d6a;
-    --line:#d3dfdc;
-    --teal:#0f4c4c;
-    --teal-strong:#0a3838;
-    --teal-soft:#e0efec;
-    --coral:#c94f2e;
-    --coral-soft:#fdeee8;
-    --amber:#9a6206;
-    --amber-soft:#fdf3dc;
-    --slate-soft:#e8edf2;
-    --slate-ink:#40536b;
-    --field:#ffffff;
-    --shadow:0 14px 34px rgba(15,54,54,.10);
-    --sel:#0f4c4c;--selfg:#f2faf8;
-    --radius:20px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#0d1515;
-      --grid:rgba(140,210,200,.06);
-      --panel:#16201f;
-      --panel-2:#1b2827;
-      --ink:#edf4f2;
-      --muted:#a7bab5;
-      --line:#2c3d3b;
-      --teal:#5fc4b5;
-      --teal-strong:#8fd8cc;
-      --teal-soft:#1d3532;
-      --coral:#ff9a7a;
-      --coral-soft:#38231d;
-      --amber:#f2c66d;
-      --amber-soft:#352b16;
-      --slate-soft:#22303f;
-      --slate-ink:#b9c9dc;
-      --field:#101a19;
-      --shadow:0 14px 34px rgba(0,0,0,.35);
-      --sel:#1d4a47;--selfg:#eaf6f3;
+<meta name="description" content="Minha Rotina — tarefas, blocos de foco, semana e revisão. Arquivo único, salva no navegador.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Minha Rotina">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232f6f5e'/%3E%3Crect x='92' y='118' width='328' height='318' rx='38' fill='%23fbf7ec'/%3E%3Cpath d='M92 156a38 38 0 0 1 38-38h252a38 38 0 0 1 38 38v52H92z' fill='%23d97742'/%3E%3Crect x='156' y='78' width='30' height='76' rx='15' fill='%23fbf7ec'/%3E%3Crect x='326' y='78' width='30' height='76' rx='15' fill='%23fbf7ec'/%3E%3Cpolyline points='150,302 214,366 332,238' fill='none' stroke='%232f6f5e' stroke-width='46' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='388' cy='388' r='80' fill='%23d97742' stroke='%23fbf7ec' stroke-width='16'/%3E%3Cpath d='M388 388V342M388 388l36 20' fill='none' stroke='%23fbf7ec' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Ícone do app embutido no arquivo único: calendário + tarefa concluída + relógio do pomodoro.
+   Gera o apple-touch-icon (180x180 PNG) e o manifest PWA (192/512) como data URI/blob,
+   sem nenhum arquivo externo — funciona igual no GitHub Pages e na tela de início. */
+(function(){
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>"
+    +"<rect width='512' height='512' rx='112' fill='#2f6f5e'/>"
+    +"<rect x='92' y='118' width='328' height='318' rx='38' fill='#fbf7ec'/>"
+    +"<path d='M92 156a38 38 0 0 1 38-38h252a38 38 0 0 1 38 38v52H92z' fill='#d97742'/>"
+    +"<rect x='156' y='78' width='30' height='76' rx='15' fill='#fbf7ec'/>"
+    +"<rect x='326' y='78' width='30' height='76' rx='15' fill='#fbf7ec'/>"
+    +"<polyline points='150,302 214,366 332,238' fill='none' stroke='#2f6f5e' stroke-width='46' stroke-linecap='round' stroke-linejoin='round'/>"
+    +"<circle cx='388' cy='388' r='80' fill='#d97742' stroke='#fbf7ec' stroke-width='16'/>"
+    +"<path d='M388 388V342M388 388l36 20' fill='none' stroke='#fbf7ec' stroke-width='18' stroke-linecap='round'/>"
+    +"</svg>";
+  var img=new Image();
+  img.onload=function(){
+    function png(size){
+      var c=document.createElement("canvas");c.width=size;c.height=size;
+      var ctx=c.getContext("2d");
+      ctx.fillStyle="#2f6f5e";ctx.fillRect(0,0,size,size);
+      ctx.drawImage(img,0,0,size,size);
+      return c.toDataURL("image/png");
     }
-  }
-  :root[data-theme="dark"]{
-      --bg:#0d1515;
-      --grid:rgba(140,210,200,.06);
-      --panel:#16201f;
-      --panel-2:#1b2827;
-      --ink:#edf4f2;
-      --muted:#a7bab5;
-      --line:#2c3d3b;
-      --teal:#5fc4b5;
-      --teal-strong:#8fd8cc;
-      --teal-soft:#1d3532;
-      --coral:#ff9a7a;
-      --coral-soft:#38231d;
-      --amber:#f2c66d;
-      --amber-soft:#352b16;
-      --slate-soft:#22303f;
-      --slate-ink:#b9c9dc;
-      --field:#101a19;
-      --shadow:0 14px 34px rgba(0,0,0,.35);
-      --sel:#1d4a47;--selfg:#eaf6f3;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-  :root{padding-top:env(safe-area-inset-top,0px)}
-  [hidden]{display:none!important}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
-  body{
-    margin:0;
-    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    color:var(--ink);
-    background:
-      linear-gradient(var(--grid) 1px,transparent 1px),
-      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
-      var(--bg);
-    background-size:28px 28px,28px 28px,auto;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-    -webkit-text-size-adjust:100%;
-  }
-  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 8px}
-  h1,h2,h3{line-height:1.12;margin:0}
-  p{margin:0}
-  button{font:inherit;cursor:pointer}
-  input,select,textarea{
-    font:inherit;font-size:16px;color:var(--ink);background:var(--field);
-    border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;
-    min-height:48px;outline:none;transition:border-color .15s,box-shadow .15s;
-  }
-  textarea{resize:vertical;min-height:52px;line-height:1.4}
-  input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
-  input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
-  label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:0 0 6px}
-  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-  /* ---------- hero ---------- */
-  .hero{display:grid;gap:16px;margin:6px 0 18px}
-  @media(min-width:820px){ .hero{grid-template-columns:1.5fr 1fr;align-items:stretch} }
-  .hero-main{
-    background:var(--teal);color:#f2faf8;border-radius:26px;padding:26px 22px;
-    box-shadow:var(--shadow);position:relative;overflow:hidden;
-  }
-  @media (prefers-color-scheme: dark){ .hero-main{background:#123c3a;color:#eaf6f3} }
-  .hero-main::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
-    background-size:28px 28px;
-  }
-  .hero-main>*{position:relative;z-index:1}
-  .hero-main h1{font-size:clamp(1.75rem,6vw,2.7rem);font-weight:700;letter-spacing:-.02em;max-width:14ch}
-  .hero-main p{margin-top:12px;font-size:1.02rem;line-height:1.55;color:#d7ebe7;max-width:52ch}
-  .hero-rule{
-    margin-top:18px;display:inline-flex;align-items:center;gap:10px;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
-    padding:10px 14px;border-radius:999px;font-weight:600;font-size:.92rem;
-  }
-  .hero-rule .dot{width:9px;height:9px;border-radius:50%;background:#f2c66d;flex:none}
-  .week-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
-  .week-card h2{font-size:1.05rem;margin-bottom:4px}
-  .week-card p{color:var(--muted);font-size:.92rem;line-height:1.5;margin-bottom:16px}
-  .week-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .week-card .phrase{margin-top:14px}
-
-  /* ---------- step nav ---------- */
-  .stepnav{
-    position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;
-    box-shadow:var(--shadow);margin-bottom:18px;
-  }
-  .stepnav a{
-    display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
-    text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;border-radius:11px;padding:8px 6px;text-align:center;
-  }
-  .stepnav a:hover{background:var(--panel-2)}
-  .stepnav .n{
-    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
-    background:var(--teal-soft);color:var(--teal-strong);border-radius:8px;padding:3px 7px;flex:none;
-  }
-  @media(max-width:560px){ .stepnav a{flex-direction:column;gap:3px;font-size:.82rem;padding:7px 2px} }
-
-  /* ---------- sections ---------- */
-  section.panel{
-    background:var(--panel);border:1px solid var(--line);border-radius:26px;
-    padding:24px 18px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:96px;
-  }
-  @media(min-width:820px){ section.panel{padding:30px 30px} }
-  .sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
-  .sec-num{
-    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1rem;flex:none;
-    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
-    background:var(--teal);color:#f2faf8;
-  }
-  @media (prefers-color-scheme: dark){ .sec-num{background:#1d4a47;color:#cdeee7} }
-  .sec-head h2{font-size:clamp(1.3rem,4.5vw,1.7rem);letter-spacing:-.015em;padding-top:4px}
-  .sec-intro{color:var(--muted);line-height:1.6;max-width:68ch;margin:6px 0 20px}
-  .sec-intro strong{color:var(--ink)}
-
-  /* ---------- item rows ---------- */
-  .item-row{
-    border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;background:var(--panel-2);
-  }
-  .item-top{display:grid;grid-template-columns:1fr 44px;gap:10px;align-items:start}
-  .item-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-  @media(min-width:820px){ .item-grid{grid-template-columns:repeat(4,1fr)} }
-  .icon-btn{
-    width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);
-    background:var(--field);color:var(--muted);display:grid;place-items:center;flex:none;
-  }
-  .icon-btn:hover{color:var(--coral);border-color:var(--coral)}
-  .icon-btn svg{width:19px;height:19px}
-  .add-btn{
-    width:100%;min-height:52px;border-radius:14px;border:1.5px dashed var(--teal);
-    background:transparent;color:var(--teal-strong);font-weight:700;font-size:.98rem;
-    display:flex;align-items:center;justify-content:center;gap:8px;
-  }
-  .add-btn:hover{background:var(--teal-soft)}
-  .add-btn svg{width:18px;height:18px}
-
-  /* ---------- triage ---------- */
-  .triage{display:grid;gap:14px}
-  @media(min-width:900px){ .triage{grid-template-columns:repeat(3,1fr);align-items:start} }
-  .group{border-radius:var(--radius);padding:16px;border:1.5px solid var(--line)}
-  .group.urgent{background:var(--coral-soft)}
-  .group.important{background:var(--teal-soft)}
-  .group.later{background:var(--slate-soft)}
-  .group-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-  .group-head .gdot{width:12px;height:12px;border-radius:50%;flex:none}
-  .urgent .gdot{background:var(--coral)} .important .gdot{background:var(--teal)} .later .gdot{background:var(--slate-ink)}
-  .group-head h3{font-size:1.02rem;flex:1}
-  .count{
-    font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;
-    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 10px;
-  }
-  .group .hint{font-size:.88rem;color:var(--muted);line-height:1.5;margin-bottom:12px}
-  .group-items{display:grid;gap:8px}
-  .group-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
-  .group-item .t{font-weight:600;line-height:1.4;overflow-wrap:anywhere}
-  .group-item .meta{font-size:.83rem;color:var(--muted);margin-top:3px;line-height:1.45}
-  .group-item select{min-height:42px;font-size:.9rem;margin-top:9px;padding:8px 10px}
-  .group-empty{font-size:.9rem;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px;padding:14px;line-height:1.5;background:var(--panel)}
-  .unclassified{margin-top:14px;font-size:.92rem;color:var(--amber);background:var(--amber-soft);border-radius:14px;padding:12px 14px;line-height:1.5;display:none}
-  .unclassified.show{display:block}
-
-  .priorities{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
-  .priorities h3{font-size:1.08rem;margin-bottom:4px}
-  .priorities p{color:var(--muted);font-size:.92rem;line-height:1.55;margin-bottom:14px}
-  .priority-grid{display:grid;gap:12px}
-  @media(min-width:820px){ .priority-grid{grid-template-columns:repeat(3,1fr)} }
-  .priority{display:flex;gap:10px;align-items:center}
-  .priority .pn{
-    font-family:"IBM Plex Mono",monospace;font-weight:600;flex:none;width:38px;height:48px;
-    display:grid;place-items:center;border-radius:12px;background:var(--amber-soft);color:var(--amber);
-  }
-
-  /* ---------- week blocks ---------- */
-  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
-  .day-btn{
-    min-height:52px;border-radius:13px;border:1.5px solid var(--line);background:var(--panel-2);
-    color:var(--ink);font-weight:700;font-size:.88rem;padding:6px 2px;line-height:1.2;
-  }
-  .day-btn small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.72rem;color:var(--muted);margin-top:2px}
-  .day-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#f2faf8}
-  .day-btn[aria-pressed="true"] small{color:#bfe0da}
-  @media (prefers-color-scheme: dark){ .day-btn[aria-pressed="true"]{background:#1d4a47;border-color:#2a655f;color:#eaf6f3} }
-  .day-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:14px}
-  .day-title h3{font-size:1.2rem}
-  .day-title span{color:var(--muted);font-size:.92rem}
-  .block{
-    border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;background:var(--panel-2);
-  }
-  .block.done{opacity:.72}
-  .block.done .task-input{text-decoration:line-through}
-  .block-top{display:grid;grid-template-columns:150px 150px 44px;gap:10px;align-items:end}
-  .block-top>*,.item-grid>*,.block-grid>*{min-width:0}
-  @media(max-width:480px){ .block-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 44px} }
-  .block-grid{display:grid;gap:10px;margin-top:10px}
-  @media(min-width:820px){ .block-grid{grid-template-columns:1.6fr 1fr auto;align-items:end} }
-  .done-btn{
-    min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);
-    color:var(--muted);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;width:100%;
-  }
-  @media(min-width:820px){ .done-btn{width:auto} }
-  .done-btn svg{width:18px;height:18px}
-  .done-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#f2faf8}
-  @media (prefers-color-scheme: dark){ .done-btn[aria-pressed="true"]{background:#1d4a47;border-color:#2a655f;color:#eaf6f3} }
-  .progress-line{display:flex;align-items:center;gap:12px;margin:18px 0 4px}
-  .progress-track{flex:1;height:10px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
-  .progress-fill{height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .3s}
-  .progress-line span{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;white-space:nowrap}
-
-  /* ---------- rest & review ---------- */
-  .rest-grid{display:grid;gap:14px}
-  @media(min-width:820px){ .rest-grid{grid-template-columns:repeat(3,1fr)} .rest-grid .wide{grid-column:span 2} }
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .chip{
-    min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel-2);
-    color:var(--ink);font-weight:600;font-size:.9rem;padding:8px 15px;
-  }
-  .chip:hover{border-color:var(--teal);background:var(--teal-soft)}
-  .review-grid{display:grid;gap:14px}
-  @media(min-width:820px){ .review-grid{grid-template-columns:repeat(3,1fr)} }
-
-
-  /* ---------- app ---------- */
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;margin:4px 2px 14px}
-  .brand i{width:36px;height:36px;border-radius:12px;background:var(--sel);color:var(--selfg);display:grid;place-items:center;font-style:normal}
-  .brand i svg{width:20px;height:20px}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px;margin-bottom:18px;box-shadow:var(--shadow)}
-  .tabs button{min-height:46px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-weight:600;font-size:.84rem;padding:6px 2px}
-  .tabs button:hover{background:var(--panel-2)}
-  .tabs button[aria-selected="true"]{background:var(--sel);color:var(--selfg)}
-  .dash{display:grid;gap:14px;margin-bottom:18px}
-  @media(min-width:820px){.dash{grid-template-columns:1fr 1fr}.dash .full{grid-column:1/-1}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
-  .card h2{font-size:1.05rem;margin-bottom:12px}
-  .card h2.sub{margin-top:18px}
-  .hello .date{color:var(--muted);font-size:.92rem;text-transform:capitalize}
-  .hello h1{font-size:clamp(1.6rem,6vw,2.3rem);letter-spacing:-.02em;margin:4px 0 16px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .stat{border-radius:16px;padding:12px 6px;text-align:center}
-  .stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:600}
-  .stat span{font-size:.8rem;color:var(--muted)}
-  .s-teal{background:var(--teal-soft)}.s-coral{background:var(--coral-soft)}.s-amber{background:var(--amber-soft)}
-  .quick{display:grid;grid-template-columns:1fr;gap:8px}
-  @media(min-width:560px){.quick{grid-template-columns:1fr 200px auto}}
-  .todo{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;text-align:left;padding:9px 12px;margin-bottom:8px;
-    border:1.5px solid var(--line);border-radius:14px;background:var(--panel-2);color:var(--ink)}
-  .todo .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--teal);flex:none;display:grid;place-items:center;color:var(--selfg)}
-  .todo .box svg{width:16px;height:16px;opacity:0}
-  .todo.on .box{background:var(--sel);border-color:var(--sel)}
-  .todo.on .box svg{opacity:1}
-  .todo.on .tx{text-decoration:line-through;color:var(--muted)}
-  .todo .tx{flex:1;line-height:1.35;overflow-wrap:anywhere;font-weight:600}
-  .todo small{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.78rem;flex:none}
-  .todo.urg{border-color:var(--coral);background:var(--coral-soft)}
-  .empty{color:var(--muted);font-size:.92rem;line-height:1.5}
-  .habit{border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;background:var(--panel-2)}
-  .habit-top{display:grid;grid-template-columns:1fr 44px;gap:10px;align-items:center;margin-bottom:10px}
-  .hdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-  .hd{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--muted);font-weight:700;font-size:.78rem;padding:2px}
-  .hd.on{background:var(--sel);border-color:var(--sel);color:var(--selfg)}
-  .hd.today{box-shadow:0 0 0 2px var(--amber)}
-  .hcount{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
-  .actionbar{margin:0 auto}
-  .action-btns{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
-  /* ---------- footer / actions ---------- */
-  .closing{text-align:center;padding:8px 12px 4px;color:var(--muted);line-height:1.6}
-  .closing strong{color:var(--ink)}
-  .clear-row{display:flex;justify-content:center;margin:16px 0 8px}
-  .clear-btn{
-    min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);
-    color:var(--muted);font-weight:600;padding:10px 20px;
-  }
-  .clear-btn.confirm{border-color:var(--coral);color:var(--coral);background:var(--coral-soft)}
-  .actionbar{
-    width:min(680px,100%);margin:18px auto 8px;
-    background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
-    padding:12px;display:grid;gap:10px;
-  }
-  .actionbar p{font-size:.85rem;color:var(--muted);line-height:1.45;text-align:center}
-  .action-btns{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
-  .btn{
-    min-height:54px;border-radius:14px;font-weight:700;font-size:1rem;
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;
-  }
-  .btn svg{width:19px;height:19px;flex:none}
-  .btn-primary{background:var(--teal);border:1.5px solid var(--teal);color:#f2faf8}
-  @media (prefers-color-scheme: dark){ .btn-primary{background:#1d4a47;border-color:#2a655f;color:#eaf6f3} }
-  .btn-ghost{background:var(--panel-2);border:1.5px solid var(--line);color:var(--ink)}
-  .toast{
-    position:fixed;left:50%;transform:translate(-50%,16px);z-index:40;opacity:0;pointer-events:none;
-    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:var(--ink);color:var(--bg);font-weight:600;font-size:.94rem;line-height:1.4;
-    padding:13px 20px;border-radius:18px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s;
-    max-width:calc(100% - 32px);text-align:center;
-  }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media print{
-    .tabs,.quick,.actionbar,.toast,.add-btn,.clear-row,.icon-btn,.chips{display:none!important}
-    body{background:#fff;padding-bottom:0}
-    section.panel,.week-card{box-shadow:none;break-inside:avoid}
-  }
+    try{
+      var apple=document.createElement("link");
+      apple.rel="apple-touch-icon";apple.sizes="180x180";
+      apple.href=png(180);apple.setAttribute("data-generated-icon","");
+      document.head.appendChild(apple);
+      var manifest={
+        name:"Minha Rotina",short_name:"Minha Rotina",lang:"pt-BR",
+        description:"Tarefas, blocos de foco, semana e revisão — sua rotina organizada.",
+        start_url:".",scope:".",display:"standalone",
+        background_color:"#eef3f0",theme_color:"#2f6f5e",
+        icons:[
+          {src:png(192),sizes:"192x192",type:"image/png",purpose:"any"},
+          {src:png(512),sizes:"512x512",type:"image/png",purpose:"any"}
+        ]
+      };
+      var link=document.createElement("link");
+      link.rel="manifest";link.setAttribute("data-generated-icon","");
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
+      document.head.appendChild(link);
+    }catch(e){/* favicon SVG acima continua valendo */}
+  };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+})();
+</script>
+<title>Minha Rotina</title>
+<style>
+:root{
+  --bg:#eef3f0; --surface:#ffffff; --surface2:#e4ede8; --ink:#1c2b26; --muted:#5d7268;
+  --line:#d3ded8; --brand:#2f6f5e; --brand-ink:#ffffff; --accent:#d97742;
+  --urgente:#c0392b; --importante:#b7791f; --esperar:#5d7268; --ok:#2f8f5b;
+  --shadow:0 2px 10px rgba(28,43,38,.08); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101714;--surface:#1a2320;--surface2:#232f2a;--ink:#e8f0ec;--muted:#a7bab1;--line:#2e3d37;--brand:#3f9a80;--accent:#e08a52;--shadow:0 2px 10px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:42px;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 14px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 2px 14px}
+h1{font-size:30px;margin:0;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.app-icon{width:48px;height:48px;flex:0 0 auto;border-radius:12px;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:0 0 10px} h3{font-size:16px;margin:0 0 8px}
+.sub{color:var(--muted);margin:2px 0 0;font-size:14px}
+.saved{font-size:13px;color:var(--ok);font-weight:600}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:10px 16px;font-weight:650}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.btn.small{min-height:38px;padding:6px 11px;font-size:14px;border-radius:10px}
+.btn.danger{background:transparent;color:var(--urgente);border:1px solid var(--line)}
+.icon-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:16px}
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:5px;padding:8px 0;background:var(--bg)}
+nav.tabs button{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 2px;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+section.view{display:none} section.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px} @media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .grow{flex:1;min-width:160px}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=search],select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+textarea{min-height:76px;resize:vertical}
+label{font-size:13px;font-weight:650;color:var(--muted);display:block;margin:0 0 4px}
+.field{margin-bottom:12px}
+.progress{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .35s}
+.big-num{font-size:34px;font-weight:750;line-height:1.1}
+.muted{color:var(--muted);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:7px 12px;font-size:14px;min-height:38px}
+.chip button{border:0;background:none;min-height:28px;padding:0 2px;color:var(--muted)}
+.task{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.task.done{opacity:.62}.task.done .t-title{text-decoration:line-through}
+.task.dragging{opacity:.45}
+.check{flex:0 0 auto;width:30px;height:30px;min-height:30px;border-radius:50%;border:2px solid var(--brand);background:transparent;color:#fff;font-weight:800;margin-top:2px}
+.task.done .check{background:var(--ok);border-color:var(--ok)}
+.t-main{flex:1;min-width:0}.t-title{font-weight:650;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12.5px}
+.tag{border-radius:999px;padding:2px 9px;background:var(--surface2);color:var(--muted);font-weight:600}
+.tag.area{color:#fff}.tag.urgente{background:#f7e3e0;color:var(--urgente)}.tag.importante{background:#f6ecd4;color:#8a5d10}.tag.esperar{background:var(--surface2)}
+@media(prefers-color-scheme:dark){.tag.urgente{background:#3d2320}.tag.importante{background:#3a3018;color:#e6c87a}}
+.t-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.t-actions .icon-btn{width:36px;height:36px;min-height:36px;font-size:14px}
+.subs{margin:8px 0 0;padding:0;list-style:none}
+.subs li{display:flex;gap:8px;align-items:center;padding:3px 0}
+.subs .check{width:24px;height:24px;min-height:24px;font-size:12px}
+.subs li.done span{text-decoration:line-through;color:var(--muted)}
+.mini-bar{height:7px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:6px;max-width:260px}
+.mini-bar>i{display:block;height:100%;background:var(--accent)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center;color:var(--muted)}
+.week{display:grid;gap:12px}@media(min-width:900px){.week{grid-template-columns:repeat(7,1fr)}.week .day{min-height:180px}}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.day.today{outline:2px solid var(--brand)}
+.day h3{font-size:14px}.day .dnum{color:var(--muted);font-weight:500}
+.day .task{padding:9px}.day .t-actions{display:none}
+.pomo{text-align:center;padding:8px 0}
+.pomo-time{font-size:clamp(56px,16vw,92px);font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.pomo-phase{font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+input[type=range]{width:100%;min-height:40px;accent-color:var(--brand)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar-col{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.bar{margin:0 auto;width:min(38px,80%);background:var(--brand);border-radius:8px 8px 0 0;min-height:4px}
+.weight-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.weight-track{height:14px;background:var(--surface2);border-radius:99px;overflow:hidden}.weight-track>i{display:block;height:100%}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92vh;overflow:auto;padding:20px}
+dialog::backdrop{background:rgba(10,20,16,.55)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);max-width:calc(100vw - 32px);display:none;font-weight:600}
+.days-pick{display:flex;gap:6px;flex-wrap:wrap}
+.days-pick button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-weight:650}
+.days-pick button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1><svg class="app-icon" viewBox="0 0 512 512" role="img" aria-label="Ícone da Minha Rotina: calendário com tarefa concluída e relógio"><rect width="512" height="512" rx="112" fill="#2f6f5e"/><rect x="92" y="118" width="328" height="318" rx="38" fill="#fbf7ec"/><path d="M92 156a38 38 0 0 1 38-38h252a38 38 0 0 1 38 38v52H92z" fill="#d97742"/><rect x="156" y="78" width="30" height="76" rx="15" fill="#fbf7ec"/><rect x="326" y="78" width="30" height="76" rx="15" fill="#fbf7ec"/><polyline points="150,302 214,366 332,238" fill="none" stroke="#2f6f5e" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="388" cy="388" r="80" fill="#d97742" stroke="#fbf7ec" stroke-width="16"/><path d="M388 388V342M388 388l36 20" fill="none" stroke="#fbf7ec" stroke-width="18" stroke-linecap="round"/></svg>Minha Rotina</h1>
+      <p class="sub" id="todayLabel"></p>
+      <p class="saved" id="savedLabel" role="status">Tudo salvo ✓</p>
+    </div>
+    <button class="btn" id="downloadSelf" type="button">⬇ Baixar index.html<br><small>para subir no GitHub</small></button>
+  </header>
 
-  <div class="brand"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></i>Minha Rotina</div>
-  <nav class="tabs" role="tablist" aria-label="Seções do aplicativo">
-    <button type="button" role="tab" data-tab="hoje">Hoje</button>
-    <button type="button" role="tab" data-tab="tarefas">Tarefas</button>
-    <button type="button" role="tab" data-tab="semana">Semana</button>
-    <button type="button" role="tab" data-tab="habitos">Hábitos</button>
-    <button type="button" role="tab" data-tab="revisao">Revisão</button>
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button role="tab" data-tab="hoje" aria-selected="true">Hoje</button>
+    <button role="tab" data-tab="planejar" aria-selected="false">Planejar</button>
+    <button role="tab" data-tab="semana" aria-selected="false">Semana</button>
+    <button role="tab" data-tab="foco" aria-selected="false">Foco</button>
+    <button role="tab" data-tab="progresso" aria-selected="false">Progresso</button>
   </nav>
 
-  <div data-view="hoje" class="dash">
-    <div class="card full hello">
-      <p class="date" id="todayDate"></p>
-      <h1 id="greet">Olá</h1>
-      <div class="stats">
-        <div class="stat s-teal"><b id="stBlocks">0/0</b><span>blocos hoje</span></div>
-        <div class="stat s-coral"><b id="stUrg">0</b><span>urgentes</span></div>
-        <div class="stat s-amber"><b id="stHab">0/0</b><span>hábitos hoje</span></div>
+  <!-- HOJE -->
+  <section class="view active" id="view-hoje">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><h2 style="margin:0">Seu dia</h2><p class="muted" id="daySummary" style="margin:4px 0 0"></p></div>
+        <div class="big-num" id="dayPct">0%</div>
       </div>
+      <div class="progress" style="margin-top:12px"><i id="dayBar" style="width:0%"></i></div>
+      <p class="muted" id="nextBlock" style="margin:10px 0 0"></p>
     </div>
-    <div class="card full">
-      <h2>Anotar rápido</h2>
-      <div class="quick">
-        <input id="qText" type="text" placeholder="O que veio à cabeça? Ex.: pagar boleto" aria-label="Nova anotação" autocomplete="off">
-        <select id="qGroup" aria-label="Grupo da anotação"><option value="">Classificar depois</option><option value="urgente">Urgente e importante</option><option value="importante">Importante, não urgente</option><option value="esperar">Pode esperar</option></select>
-        <button type="button" class="btn btn-primary" id="qAdd">Anotar</button>
-      </div>
-    </div>
-    <div class="card"><h2>Blocos de hoje</h2><div id="todayBlocks"></div></div>
-    <div class="card"><h2>Prioridades da semana</h2><div id="todayPrio"></div><h2 class="sub">Urgente e importante</h2><div id="todayUrg"></div></div>
-    <div class="card"><h2>Hábitos de hoje</h2><div id="todayHab"></div></div>
-    <div class="week-card" id="weekCard">
-      <h2>Semana de</h2>
-      <p>Preencha uma vez por semana, do jeito que der. Não precisa ficar perfeito para funcionar.</p>
-      <div class="week-fields">
-        <div>
-          <label for="weekStart">Começa em</label>
-          <input id="weekStart" type="text" inputmode="numeric" placeholder="Ex.: 15/12" autocomplete="off">
-        </div>
-        <div>
-          <label for="weekEnd">Termina em</label>
-          <input id="weekEnd" type="text" inputmode="numeric" placeholder="Ex.: 21/12" autocomplete="off">
-        </div>
-      </div>
-      <div class="phrase">
-        <label for="weekPhrase">Uma frase para lembrar nesta semana</label>
-        <input id="weekPhrase" type="text" placeholder="Ex.: feito é melhor que perfeito" autocomplete="off">
-      </div>
-    </div>
-  </div>
 
-  <!-- PASSO 1 -->
-  <section data-view="tarefas" class="panel" id="passo1" aria-labelledby="h-passo1">
-    <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">01</span>
-      <h2 id="h-passo1">Tirar tudo da cabeça</h2>
+    <div class="card" id="suggestCard">
+      <h3>Comece leve — toque para adicionar</h3>
+      <div class="row" id="suggestions"></div>
+      <button class="btn ghost small" id="dismissSuggest" style="margin-top:10px">Não mostrar sugestões</button>
     </div>
-    <p class="sec-intro">Liste tudo que está pesando — trabalho, aulas, provas, coisas de casa — <strong>sem filtrar e sem resolver agora</strong>. Só colocar para fora já alivia. Depois, em cada item, escolha para onde ele vai no passo 2.</p>
-    <div id="items"></div>
-    <button type="button" class="add-btn" id="addItem">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      Adicionar item
-    </button>
-  </section>
 
-  <!-- PASSO 2 -->
-  <section data-view="tarefas" class="panel" id="passo2" aria-labelledby="h-passo2">
-    <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">02</span>
-      <h2 id="h-passo2">Separar em três grupos</h2>
+    <div class="card">
+      <h2>Adicionar rápido</h2>
+      <form id="quickForm" class="row">
+        <input class="grow" type="text" id="quickTitle" placeholder="Ex.: revisar exercício de Resistência" autocomplete="off" required>
+        <select id="quickArea" style="width:auto" aria-label="Área"></select>
+        <button class="btn" type="submit">Adicionar</button>
+      </form>
+      <p class="muted">Entra para hoje, bloco de 45 min. Toque em ✎ na tarefa para ajustar horário, recorrência, etiquetas e subtarefas.</p>
     </div>
-    <p class="sec-intro">Nem tudo é para agora. O que você classificou no passo 1 aparece aqui automaticamente — e dá para mudar de grupo aqui mesmo, se mudar de ideia.</p>
 
-    <div class="triage">
-      <div class="group urgent">
-        <div class="group-head"><span class="gdot" aria-hidden="true"></span><h3>Urgente e importante</h3><span class="count" id="count-urgente">0</span></div>
-        <p class="hint">Prazo curto e peso grande: prova chegando, entrega do trabalho. É daqui que saem os primeiros blocos.</p>
-        <div class="group-items" id="group-urgente"></div>
-      </div>
-      <div class="group important">
-        <div class="group-head"><span class="gdot" aria-hidden="true"></span><h3>Importante, não urgente</h3><span class="count" id="count-importante">0</span></div>
-        <p class="hint">Precisa ser feito, mas dá para programar: revisar uma matéria, adiantar um trabalho.</p>
-        <div class="group-items" id="group-importante"></div>
-      </div>
-      <div class="group later">
-        <div class="group-head"><span class="gdot" aria-hidden="true"></span><h3>Pode esperar</h3><span class="count" id="count-esperar">0</span></div>
-        <p class="hint">Não é agora — e está tudo bem. Fica guardado aqui para a cabeça parar de repetir.</p>
-        <div class="group-items" id="group-esperar"></div>
-      </div>
+    <div class="card">
+      <h2>Tarefas e blocos de hoje</h2>
+      <div id="todayList"></div>
     </div>
-    <p class="unclassified" id="unclassified" role="status"></p>
 
-    <div class="priorities">
-      <h3>Suas 3 prioridades da semana</h3>
-      <p>Se só três coisas avançarem, quais fazem a semana valer a pena? Toque no campo para escolher da sua lista ou escreva livre.</p>
-      <datalist id="priorityOptions"></datalist>
-      <div class="priority-grid">
-        <div class="priority"><span class="pn" aria-hidden="true">1</span><input id="priority1" type="text" list="priorityOptions" placeholder="Prioridade 1" aria-label="Prioridade 1" autocomplete="off"></div>
-        <div class="priority"><span class="pn" aria-hidden="true">2</span><input id="priority2" type="text" list="priorityOptions" placeholder="Prioridade 2" aria-label="Prioridade 2" autocomplete="off"></div>
-        <div class="priority"><span class="pn" aria-hidden="true">3</span><input id="priority3" type="text" list="priorityOptions" placeholder="Prioridade 3" aria-label="Prioridade 3" autocomplete="off"></div>
-      </div>
+    <div class="card">
+      <h2>As 3 prioridades da semana</h2>
+      <div id="weekPrioToday"></div>
     </div>
   </section>
 
-  <!-- PASSO 3 -->
-  <section data-view="semana" class="panel" id="passo3" aria-labelledby="h-passo3">
-    <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">03</span>
-      <h2 id="h-passo3">Blocos da semana</h2>
+  <!-- PLANEJAR -->
+  <section class="view" id="view-planejar">
+    <div class="card">
+      <h2>🧠 Brain dump</h2>
+      <p class="muted">Esvazie a cabeça sem julgar. Depois classifique e transforme em tarefa.</p>
+      <form id="brainForm" class="row">
+        <input class="grow" type="text" id="brainText" placeholder="O que está ocupando sua cabeça?" autocomplete="off" required>
+        <button class="btn" type="submit">Anotar</button>
+      </form>
+      <div id="brainList" style="margin-top:8px"></div>
     </div>
-    <p class="sec-intro">Em vez de “estudar o dia todo”: blocos de <strong>40 a 50 minutos, um assunto só</strong>, com pausa no meio. Terminou, marca como feito e vê o progresso. Escolha o dia:</p>
 
-    <div class="days" id="days" role="group" aria-label="Dia da semana"></div>
-    <div class="day-title"><h3 id="dayName">Segunda-feira</h3><span id="dayHint"></span></div>
-    <div id="blocks"></div>
-    <button type="button" class="add-btn" id="addBlock">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      Adicionar bloco neste dia
-    </button>
-    <div class="progress-line">
-      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-      <span id="progressText">0 de 0 blocos feitos</span>
+    <div class="card">
+      <h2>🎯 3 prioridades desta semana</h2>
+      <div class="grid three" id="weekPrioInputs"></div>
     </div>
-  </section>
 
-  <!-- DESCANSO -->
-  <section data-view="semana" class="panel" aria-labelledby="h-descanso">
-    <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">04</span>
-      <h2 id="h-descanso">Sono, pausas e respiro</h2>
-    </div>
-    <p class="sec-intro">Descanso também entra na lista — sem ele, o cansaço acumula e tudo parece maior do que é.</p>
-    <div class="rest-grid">
-      <div>
-        <label for="sleepGoal">Meta de sono por noite</label>
-        <input id="sleepGoal" type="text" placeholder="Ex.: 7 horas" autocomplete="off">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Todas as tarefas</h2>
+        <button class="btn" id="newTaskBtn" type="button">＋ Nova tarefa</button>
       </div>
-      <div>
-        <label for="sleepTime">Horário de dormir</label>
-        <input id="sleepTime" type="time">
-      </div>
-      <div>
-        <label for="wakeTime">Horário de acordar</label>
-        <input id="wakeTime" type="time">
-      </div>
-      <div class="wide">
-        <label for="breakPlan">Pausa que vou respeitar entre blocos</label>
-        <input id="breakPlan" type="text" placeholder="Ex.: 10 min longe do celular" autocomplete="off">
-        <div class="chips" aria-label="Sugestões de pausa">
-          <button type="button" class="chip" data-break="Beber água e alongar">Água e alongar</button>
-          <button type="button" class="chip" data-break="Caminhar um pouco">Caminhar</button>
-          <button type="button" class="chip" data-break="Lanche sem celular">Lanche sem celular</button>
-          <button type="button" class="chip" data-break="Respirar fundo por 2 minutos">Respirar</button>
+      <div class="grid" style="margin-top:14px">
+        <input type="search" id="searchInput" placeholder="🔎 Buscar por título, etiqueta ou subtarefa…">
+        <div class="row">
+          <select id="filterArea" class="grow" aria-label="Filtrar por área"></select>
+          <select id="filterPriority" class="grow" aria-label="Filtrar por prioridade">
+            <option value="">Todas as prioridades</option>
+            <option value="urgente">🔴 Urgente</option>
+            <option value="importante">🟡 Importante</option>
+            <option value="esperar">⚪ Pode esperar</option>
+          </select>
+          <select id="filterTag" class="grow" aria-label="Filtrar por etiqueta"></select>
         </div>
       </div>
-      <div>
-        <label for="freeTime">Tempo sem obrigação</label>
-        <input id="freeTime" type="text" placeholder="Ex.: sábado à tarde" autocomplete="off">
-      </div>
+      <p class="muted">Arraste pelo ☰ para reordenar, ou use ↑ ↓.</p>
+      <div id="allList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Áreas da vida</h2>
+      <div id="areaList"></div>
+      <form id="areaForm" class="row" style="margin-top:12px">
+        <input class="grow" type="text" id="areaName" placeholder="Nova área (ex.: Saúde)" required>
+        <input type="color" id="areaColor" value="#7a5ea8" aria-label="Cor da área" style="width:56px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface)">
+        <button class="btn secondary" type="submit">Adicionar área</button>
+      </form>
+      <h3 style="margin-top:18px">Onde está o peso (tarefas abertas)</h3>
+      <div id="areaWeight"></div>
     </div>
   </section>
 
-  <!-- REVISÃO -->
-  <section data-view="habitos" class="panel" aria-labelledby="h-habitos">
-    <div class="sec-head"><span class="sec-num" aria-hidden="true">✓</span><h2 id="h-habitos">Hábitos da semana</h2></div>
-    <p class="sec-intro">Pequenas coisas que você quer repetir. Toque no dia para marcar. O dia de hoje fica com contorno amarelo e a marcação zera quando você começa outra semana.</p>
-    <div id="habits"></div>
-    <button type="button" class="add-btn" id="addHabit">Adicionar hábito</button>
+  <!-- SEMANA -->
+  <section class="view" id="view-semana">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <button class="btn secondary small" id="weekPrev" type="button">← Semana anterior</button>
+        <strong id="weekLabel"></strong>
+        <span class="row">
+          <button class="btn ghost small" id="weekToday" type="button">Hoje</button>
+          <button class="btn secondary small" id="weekNext" type="button">Próxima →</button>
+        </span>
+      </div>
+    </div>
+    <div class="week" id="weekGrid"></div>
   </section>
 
-  <section data-view="revisao" class="panel" aria-labelledby="h-revisao">
-    <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">05</span>
-      <h2 id="h-revisao">Revisão da semana</h2>
+  <!-- FOCO -->
+  <section class="view" id="view-foco">
+    <div class="card pomo">
+      <p class="pomo-phase" id="pomoPhase">Pronto para focar</p>
+      <div class="pomo-time" id="pomoTime">45:00</div>
+      <p class="muted" id="pomoTaskLabel">Escolha uma tarefa e comece um bloco.</p>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="btn" id="pomoStart" type="button">▶ Começar</button>
+        <button class="btn secondary" id="pomoPause" type="button">⏸ Pausar</button>
+        <button class="btn ghost" id="pomoReset" type="button">↺ Reiniciar</button>
+      </div>
     </div>
-    <p class="sec-intro">No fim da semana, dois minutos aqui valem mais que se cobrar. O que você aprender entra na lista da semana que vem.</p>
-    <div class="review-grid">
-      <div>
-        <label for="reviewWorked">O que funcionou</label>
-        <textarea id="reviewWorked" rows="3" placeholder="Ex.: estudar logo depois do trabalho rendeu mais"></textarea>
+    <div class="card">
+      <h2>Configurar bloco</h2>
+      <div class="field"><label for="pomoTask">Tarefa ligada ao bloco</label><select id="pomoTask"></select></div>
+      <div class="field">
+        <label for="focusRange">Foco: <span id="focusVal">45</span> min (40–50)</label>
+        <input type="range" id="focusRange" min="40" max="50" step="5" value="45">
       </div>
-      <div>
-        <label for="reviewAdjust">O que ajustar</label>
-        <textarea id="reviewAdjust" rows="3" placeholder="Ex.: blocos de 50 min à noite são longos demais"></textarea>
+      <div class="field">
+        <label for="breakRange">Pausa automática: <span id="breakVal">10</span> min</label>
+        <input type="range" id="breakRange" min="5" max="20" step="5" value="10">
       </div>
-      <div>
-        <label for="reviewLighten">Uma coisa para deixar mais leve</label>
-        <textarea id="reviewLighten" rows="3" placeholder="Ex.: pedir ajuda com uma tarefa de casa"></textarea>
-      </div>
+      <label class="row" style="font-size:15px;color:var(--ink)"><input type="checkbox" id="soundToggle" checked style="width:22px;height:22px"> Som e vibração ao terminar</label>
+      <p class="muted" id="focusTodayLabel"></p>
     </div>
   </section>
 
-  <p class="closing" data-view="revisao"><strong>Você não precisa dar conta de tudo ao mesmo tempo.</strong><br>Precisa só do próximo bloco — e de uma pausa depois dele.</p>
-  <div class="clear-row" data-view="revisao">
-    <button type="button" class="clear-btn" id="clearBtn">Limpar tudo e começar outra semana</button>
-  </div>
-
-  <div class="actionbar" data-view="revisao">
-  <p>Tudo é salvo automaticamente neste aparelho. Copie ou baixe quando quiser guardar uma cópia.</p>
-  <div class="action-btns">
-    <button type="button" class="btn btn-ghost" id="copyBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      Copiar
-    </button>
-    <button type="button" class="btn btn-primary" id="downloadBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-      Baixar lista
-    </button>
-    <button type="button" class="btn btn-ghost" id="backupBtn">Backup (.json)</button>
-    <button type="button" class="btn btn-ghost" id="restoreBtn">Restaurar backup</button>
-    <input type="file" id="restoreFile" accept=".json,application/json" class="sr-only" aria-label="Arquivo de backup">
+  <!-- PROGRESSO -->
+  <section class="view" id="view-progresso">
+    <div class="grid three">
+      <div class="card"><p class="muted" style="margin:0">Concluídas hoje</p><p class="big-num" id="statToday">0</p></div>
+      <div class="card"><p class="muted" style="margin:0">Sequência de dias 🔥</p><p class="big-num" id="statStreak">0</p></div>
+      <div class="card"><p class="muted" style="margin:0">Tempo focado (semana)</p><p class="big-num" id="statFocus">0 min</p></div>
     </div>
-  </div>
-</main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="card">
+      <h2>Últimos 7 dias</h2>
+      <div class="bars" id="statBars"></div>
+      <p class="muted" id="statWeek"></p>
+    </div>
+
+    <div class="card">
+      <h2>📝 Revisão semanal guiada</h2>
+      <div class="field"><label for="revWins">O que deu certo esta semana?</label><textarea id="revWins" placeholder="Pequenas vitórias contam…"></textarea></div>
+      <div class="field"><label for="revLearn">O que pesou ou travou?</label><textarea id="revLearn" placeholder="Sem culpa — só observar."></textarea></div>
+      <div class="field"><label for="revNext">Uma coisa para ajustar na próxima semana</label><textarea id="revNext" placeholder="Ex.: proteger o sábado de manhã."></textarea></div>
+      <div class="field">
+        <label for="revEnergy">Energia da semana: <span id="revEnergyVal">3</span>/5</label>
+        <input type="range" id="revEnergy" min="1" max="5" step="1" value="3">
+      </div>
+      <p class="muted">Salva sozinho, junto com o resto.</p>
+    </div>
+
+    <div class="card">
+      <h2>🔔 Lembretes</h2>
+      <p class="muted">Defina um horário de lembrete em cada tarefa (✎). Com a página aberta, avisamos aqui dentro — e, se você permitir, também por notificação do navegador.</p>
+      <button class="btn secondary" id="notifyBtn" type="button">Permitir notificações</button>
+      <span class="muted" id="notifyStatus"></span>
+    </div>
+
+    <div class="card">
+      <h2>💾 Backup e resumo</h2>
+      <p class="muted">Tudo fica salvo neste navegador (localStorage). Antes de trocar de aparelho ou limpar o navegador, exporte o backup.</p>
+      <div class="row">
+        <button class="btn secondary" id="exportBtn" type="button">Exportar backup (JSON)</button>
+        <label class="btn secondary" style="display:inline-flex;align-items:center;margin:0;cursor:pointer">Importar backup
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </label>
+        <button class="btn secondary" id="copySummary" type="button">Copiar resumo</button>
+        <button class="btn secondary" id="downloadSummary" type="button">Baixar resumo (.txt)</button>
+        <button class="btn secondary" id="downloadCsv" type="button">Baixar tarefas (.csv)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🐙 Publicar no GitHub Pages</h2>
+      <ol class="steps">
+        <li>Toque em <strong>“Baixar index.html”</strong> no topo desta página.</li>
+        <li>No GitHub, crie um repositório novo (ex.: <em>minha-rotina</em>).</li>
+        <li>Envie o arquivo <strong>index.html</strong> para a raiz do repositório (Add file → Upload files).</li>
+        <li>Em <strong>Settings → Pages</strong>, escolha a branch <em>main</em> e a pasta <em>/ (root)</em>, e salve.</li>
+        <li>Em 1–2 minutos seu app fica no ar em <em>seu-usuario.github.io/minha-rotina</em> — e continua salvando no navegador de cada aparelho.</li>
+      </ol>
+      <p class="muted">O ícone do app (calendário com tarefa concluída e relógio) já vai embutido no arquivo: ele aparece na aba do navegador e, ao adicionar à tela de início, como ícone do app “Minha Rotina”.</p>
+      <button class="btn" id="downloadSelf2" type="button">⬇ Baixar index.html agora</button>
+    </div>
+  </section>
+
+  <footer>Minha Rotina · arquivo único, sem dependências · seus dados ficam neste navegador</footer>
+</div>
+
+<!-- Editor de tarefa -->
+<dialog id="taskDialog" aria-labelledby="dialogTitle">
+  <form id="taskForm" method="dialog">
+    <h2 id="dialogTitle">Nova tarefa</h2>
+    <input type="hidden" id="fId">
+    <div class="field"><label for="fTitle">Título *</label><input type="text" id="fTitle" required placeholder="O que precisa ser feito?"></div>
+    <div class="grid two">
+      <div class="field"><label for="fArea">Área</label><select id="fArea"></select></div>
+      <div class="field"><label for="fPriority">Prioridade</label>
+        <select id="fPriority"><option value="urgente">🔴 Urgente</option><option value="importante" selected>🟡 Importante</option><option value="esperar">⚪ Pode esperar</option></select></div>
+      <div class="field"><label for="fKind">Tipo de bloco</label>
+        <select id="fKind"><option value="tarefa">Tarefa</option><option value="pausa">☕ Pausa</option><option value="descanso">🛋️ Descanso</option><option value="sono">🌙 Sono</option></select></div>
+      <div class="field"><label for="fDuration">Duração (min)</label><input type="number" id="fDuration" min="5" max="600" step="5" value="45"></div>
+      <div class="field"><label for="fDate">Data</label><input type="date" id="fDate"></div>
+      <div class="field"><label for="fTime">Horário de início</label><input type="time" id="fTime"></div>
+      <div class="field"><label for="fReminder">Lembrete (horário)</label><input type="time" id="fReminder"></div>
+      <div class="field"><label for="fTags">Etiquetas (separadas por vírgula)</label><input type="text" id="fTags" placeholder="prova, entrega, casa"></div>
+    </div>
+    <div class="field"><label for="fRecurrence">Repetir</label>
+      <select id="fRecurrence"><option value="none">Não repetir</option><option value="daily">Todo dia</option><option value="weekly">Toda semana, nos dias escolhidos</option></select></div>
+    <div class="field" id="daysField" hidden><label>Dias da semana</label><div class="days-pick" id="daysPick"></div></div>
+    <div class="field"><label for="fSubtasks">Subtarefas (uma por linha)</label><textarea id="fSubtasks" placeholder="Ler o enunciado&#10;Montar o diagrama&#10;Conferir as contas"></textarea></div>
+    <div class="field"><label for="fNotes">Notas</label><textarea id="fNotes"></textarea></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn danger" type="button" id="deleteTaskBtn">Excluir</button>
+      <span class="row">
+        <button class="btn ghost" type="button" id="cancelDialog">Cancelar</button>
+        <button class="btn" type="submit">Salvar tarefa</button>
+      </span>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-(function(){
-  "use strict";
+"use strict";
+/* ========= utilidades ========= */
+var $=function(s){return document.querySelector(s)};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return (n<10?"0":"")+n}
+function dateStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayStr(){return dateStr(new Date())}
+function parseDate(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=parseDate(s);d.setDate(d.getDate()+n);return dateStr(d)}
+function mondayOf(s){var d=parseDate(s);var dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);return dateStr(d)}
+var WD=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+var WD_SHORT=["D","S","T","Q","Q","S","S"];
+function fmtBR(s){if(!s)return"sem data";var d=parseDate(s);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},3600)}
+function download(name,content,type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+}
 
-  var GROUPS = {
-    "": "Ainda não classificado",
-    "urgente": "Urgente e importante",
-    "importante": "Importante, não urgente",
-    "esperar": "Pode esperar"
+/* ========= estado (localStorage) ========= */
+var KEY="minha-rotina-v1";
+function defaultState(){return{
+  areas:[
+    {id:"trabalho",name:"Trabalho",color:"#2f6f8f"},
+    {id:"faculdade",name:"Faculdade",color:"#7a5ea8"},
+    {id:"pessoal",name:"Pessoal",color:"#2f8f5b"}
+  ],
+  tasks:[],brain:[],weekPriorities:{},reviews:{},focusLog:[],
+  settings:{focusMin:45,breakMin:10,sound:true},
+  suggestionsDismissed:false
+}}
+var state;
+try{var raw=localStorage.getItem(KEY);state=raw?JSON.parse(raw):defaultState();
+  if(!state.areas||!state.tasks)state=defaultState();
+}catch(e){state=defaultState()}
+var ui={tab:"hoje",search:"",filterArea:"",filterPriority:"",filterTag:"",weekOffset:0};
+var saveTimer=null;
+function save(){
+  $("#savedLabel").textContent="Salvando…";
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    try{localStorage.setItem(KEY,JSON.stringify(state));
+      var d=new Date();
+      $("#savedLabel").textContent="Tudo salvo ✓ "+pad(d.getHours())+":"+pad(d.getMinutes());
+    }catch(e){$("#savedLabel").textContent="⚠ Não consegui salvar neste navegador"}
+  },180);
+}
+function areaById(id){return state.areas.find(function(a){return a.id===id})||state.areas[0]||{name:"—",color:"#888"}}
+function taskById(id){return state.tasks.find(function(t){return t.id===id})}
+
+/* ========= regras de tarefa ========= */
+function occursOn(t,ds){
+  var start=t.date||t.createdDate||todayStr();
+  if(t.recurrence&&t.recurrence.type==="daily")return ds>=start;
+  if(t.recurrence&&t.recurrence.type==="weekly")
+    return ds>=start&&(t.recurrence.days||[]).indexOf(parseDate(ds).getDay())>=0;
+  return t.date===ds;
+}
+function isDoneOn(t,ds){return (t.doneDates||[]).indexOf(ds)>=0}
+function isDoneGeneral(t){
+  if(t.recurrence&&t.recurrence.type!=="none")return isDoneOn(t,todayStr());
+  return (t.doneDates||[]).length>0;
+}
+function sortedTasks(list){
+  return list.slice().sort(function(a,b){
+    var ta=a.time||"99:99",tb=b.time||"99:99";
+    if(ta!==tb)return ta<tb?-1:1;
+    return (a.order||0)-(b.order||0);
+  });
+}
+function newTask(data){
+  var t={id:uid(),title:data.title,areaId:data.areaId||(state.areas[0]&&state.areas[0].id),
+    priority:data.priority||"importante",kind:data.kind||"tarefa",
+    date:data.date||"",time:data.time||"",duration:+data.duration||45,
+    reminder:data.reminder||"",tags:data.tags||[],subtasks:data.subtasks||[],
+    notes:data.notes||"",recurrence:data.recurrence||{type:"none",days:[]},
+    doneDates:[],focusMinutes:0,createdDate:todayStr(),
+    order:state.tasks.length?Math.max.apply(null,state.tasks.map(function(x){return x.order||0}))+1:0};
+  state.tasks.push(t);return t;
+}
+var KIND_ICON={tarefa:"",pausa:"☕ ",descanso:"🛋️ ",sono:"🌙 "};
+var PRIO_LABEL={urgente:"🔴 Urgente",importante:"🟡 Importante",esperar:"⚪ Pode esperar"};
+
+function taskHTML(t,ctxDate,compact){
+  var ds=ctxDate||t.date||todayStr();
+  var done=isDoneOn(t,ds)||(!ctxDate&&isDoneGeneral(t)&&!(t.recurrence&&t.recurrence.type!=="none"));
+  if(ctxDate)done=isDoneOn(t,ctxDate);
+  var area=areaById(t.areaId);
+  var subs=t.subtasks||[];
+  var subsDone=subs.filter(function(s){return s.done}).length;
+  var meta='<span class="tag area" style="background:'+esc(area.color)+'">'+esc(area.name)+"</span>"
+    +'<span class="tag '+esc(t.priority)+'">'+PRIO_LABEL[t.priority]+"</span>"
+    +(t.time?'<span class="tag">🕐 '+esc(t.time)+"</span>":"")
+    +'<span class="tag">'+(t.duration||45)+" min</span>"
+    +(t.date&&!compact?'<span class="tag">📅 '+fmtBR(t.date)+"</span>":"")
+    +(t.recurrence&&t.recurrence.type==="daily"?'<span class="tag">↻ todo dia</span>':"")
+    +(t.recurrence&&t.recurrence.type==="weekly"?'<span class="tag">↻ '+(t.recurrence.days||[]).map(function(d){return WD[d].slice(0,3)}).join(", ")+"</span>":"")
+    +(t.reminder?'<span class="tag">🔔 '+esc(t.reminder)+"</span>":"")
+    +(t.focusMinutes?'<span class="tag">🎯 '+t.focusMinutes+" min focados</span>":"")
+    +(t.tags||[]).map(function(tag){return '<span class="tag">#'+esc(tag)+"</span>"}).join("");
+  var subsHTML="";
+  if(subs.length&&!compact){
+    subsHTML='<ul class="subs">'+subs.map(function(s){
+      return '<li class="'+(s.done?"done":"")+'"><button class="check" data-act="sub" data-id="'+t.id+'" data-sub="'+s.id+'" aria-label="Marcar subtarefa">'+(s.done?"✓":"")+'</button><span>'+esc(s.title)+"</span></li>";
+    }).join("")+"</ul>"
+    +'<div class="mini-bar"><i style="width:'+Math.round(subsDone/subs.length*100)+'%"></i></div>'
+    +'<div class="muted" style="font-size:12.5px">'+subsDone+"/"+subs.length+" subtarefas</div>";
+  }
+  return '<article class="task'+(done?" done":"")+'" draggable="'+(compact?"false":"true")+'" data-task="'+t.id+'" data-ctx="'+ds+'">'
+    +'<button class="check" data-act="toggle" data-id="'+t.id+'" data-ctx="'+ds+'" aria-label="Concluir">'+(done?"✓":"")+"</button>"
+    +'<div class="t-main"><div class="t-title">'+(KIND_ICON[t.kind]||"")+esc(t.title)+"</div>"
+    +'<div class="meta">'+meta+"</div>"+subsHTML
+    +(t.notes&&!compact?'<p class="muted" style="margin:6px 0 0">'+esc(t.notes)+"</p>":"")
+    +"</div>"
+    +(compact?"":'<div class="t-actions">'
+      +'<button class="icon-btn" data-act="focus" data-id="'+t.id+'" title="Focar nesta tarefa" aria-label="Focar">🎯</button>'
+      +'<button class="icon-btn" data-act="up" data-id="'+t.id+'" title="Subir" aria-label="Subir">↑</button>'
+      +'<button class="icon-btn" data-act="down" data-id="'+t.id+'" title="Descer" aria-label="Descer">↓</button>'
+      +'<button class="icon-btn" data-act="edit" data-id="'+t.id+'" title="Editar" aria-label="Editar">✎</button>'
+      +'<span class="icon-btn" style="display:inline-flex;align-items:center;justify-content:center;cursor:grab" title="Arraste para reordenar">☰</span>'
+      +"</div>")
+    +"</article>";
+}
+function emptyHTML(msg){return '<div class="empty">'+msg+"</div>"}
+
+/* ========= render: Hoje ========= */
+var SUGGESTIONS=[
+  {title:"Revisar anotações da aula",area:"faculdade"},
+  {title:"Planejar a semana",area:"pessoal"},
+  {title:"Caminhada leve",area:"pessoal",kind:"descanso"},
+  {title:"Organizar a mesa de trabalho",area:"trabalho"}
+];
+function renderToday(){
+  var today=todayStr(),d=new Date();
+  $("#todayLabel").textContent=WD[d.getDay()].replace(/^./,function(c){return c.toUpperCase()})+", "+fmtBR(today);
+  var list=sortedTasks(state.tasks.filter(function(t){return occursOn(t,today)||(!t.date&&(!t.recurrence||t.recurrence.type==="none"))}));
+  var doneCount=list.filter(function(t){return isDoneOn(t,today)}).length;
+  var pct=list.length?Math.round(doneCount/list.length*100):0;
+  $("#dayPct").textContent=pct+"%";
+  $("#dayBar").style.width=pct+"%";
+  $("#daySummary").textContent=list.length
+    ? doneCount+" de "+list.length+" blocos concluídos"+(pct===100?" — dia fechado, parabéns! 🎉":"")
+    : "Nenhum bloco para hoje ainda.";
+  var now=pad(d.getHours())+":"+pad(d.getMinutes());
+  var next=list.find(function(t){return !isDoneOn(t,today)&&t.time&&t.time>=now})
+        ||list.find(function(t){return !isDoneOn(t,today)});
+  $("#nextBlock").textContent=next
+    ? "Próximo bloco: "+(next.time?next.time+" · ":"")+next.title+" ("+(next.duration||45)+" min)"
+    : (list.length?"Tudo concluído por hoje. Descanse sem culpa. 🌙":"Adicione o primeiro bloco abaixo ou toque numa sugestão.");
+  $("#todayList").innerHTML=list.length
+    ? list.map(function(t){return taskHTML(t,today,false)}).join("")
+    : emptyHTML("Dia livre por aqui. 🌿<br>Use o brain dump em <strong>Planejar</strong> ou adicione um bloco rápido acima.");
+  var card=$("#suggestCard");
+  if(state.suggestionsDismissed||state.tasks.length>0){card.style.display="none"}
+  else{
+    card.style.display="";
+    $("#suggestions").innerHTML=SUGGESTIONS.map(function(s,i){
+      return '<button class="chip" data-suggest="'+i+'" type="button">＋ '+esc(s.title)+"</button>";
+    }).join("");
+  }
+  renderWeekPrioToday();
+}
+function weekKey(){return mondayOf(todayStr())}
+function renderWeekPrioToday(){
+  var prios=state.weekPriorities[weekKey()]||["","",""];
+  var filled=prios.filter(Boolean);
+  $("#weekPrioToday").innerHTML=filled.length
+    ? "<ol style='margin:0;padding-left:22px'>"+prios.map(function(p){return "<li>"+(p?esc(p):'<span class="muted">—</span>')+"</li>"}).join("")+"</ol>"
+    : '<p class="muted" style="margin:0">Ainda não definidas. Defina em <strong>Planejar</strong> — três coisas que, se acontecerem, a semana valeu.</p>';
+}
+
+/* ========= render: Planejar ========= */
+function renderBrain(){
+  $("#brainList").innerHTML=state.brain.length?state.brain.map(function(b){
+    return '<div class="task" style="align-items:center"><div class="t-main"><div class="t-title" style="font-weight:550">'+esc(b.text)+'</div>'
+      +'<div class="meta"><span class="tag '+esc(b.priority)+'">'+PRIO_LABEL[b.priority]+"</span></div></div>"
+      +'<div class="row">'
+      +["urgente","importante","esperar"].map(function(p){
+          return '<button class="btn ghost small" data-brain-prio="'+b.id+":"+p+'" type="button">'+PRIO_LABEL[p].split(" ")[0]+"</button>";
+        }).join("")
+      +'<button class="btn small" data-brain-convert="'+b.id+'" type="button">Virar tarefa</button>'
+      +'<button class="icon-btn" data-brain-del="'+b.id+'" aria-label="Apagar">✕</button>'
+      +"</div></div>";
+  }).join(""):emptyHTML("Cabeça vazia por aqui. Quando algo surgir, anote sem pensar duas vezes.");
+}
+function renderWeekPrioInputs(){
+  var prios=state.weekPriorities[weekKey()]||["","",""];
+  $("#weekPrioInputs").innerHTML=[0,1,2].map(function(i){
+    return '<div><label for="prio'+i+'">Prioridade '+(i+1)+'</label>'
+      +'<input type="text" id="prio'+i+'" data-prio="'+i+'" value="'+esc(prios[i]||"")+'" placeholder="'+["O mais importante","O segundo","O terceiro"][i]+'"></div>';
+  }).join("");
+}
+function allTags(){
+  var set={};state.tasks.forEach(function(t){(t.tags||[]).forEach(function(tag){set[tag]=1})});
+  return Object.keys(set).sort();
+}
+function renderFilters(){
+  var areaOpts='<option value="">Todas as áreas</option>'+state.areas.map(function(a){
+    return '<option value="'+a.id+'"'+(ui.filterArea===a.id?" selected":"")+">"+esc(a.name)+"</option>"}).join("");
+  $("#filterArea").innerHTML=areaOpts;
+  $("#filterTag").innerHTML='<option value="">Todas as etiquetas</option>'+allTags().map(function(tag){
+    return '<option value="'+esc(tag)+'"'+(ui.filterTag===tag?" selected":"")+">#"+esc(tag)+"</option>"}).join("");
+  var plain=state.areas.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+"</option>"}).join("");
+  var q=$("#quickArea").value,f=$("#fArea").value;
+  $("#quickArea").innerHTML=plain;if(q)$("#quickArea").value=q;
+  $("#fArea").innerHTML=plain;if(f)$("#fArea").value=f;
+}
+function renderAll(){
+  var q=ui.search.trim().toLowerCase();
+  var list=sortedTasks(state.tasks.filter(function(t){
+    if(ui.filterArea&&t.areaId!==ui.filterArea)return false;
+    if(ui.filterPriority&&t.priority!==ui.filterPriority)return false;
+    if(ui.filterTag&&(t.tags||[]).indexOf(ui.filterTag)<0)return false;
+    if(q){
+      var hay=(t.title+" "+(t.tags||[]).join(" ")+" "+(t.subtasks||[]).map(function(s){return s.title}).join(" ")).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  }));
+  $("#allList").innerHTML=list.length
+    ? list.map(function(t){return taskHTML(t,null,false)}).join("")
+    : emptyHTML(state.tasks.length?"Nada encontrado com esses filtros.":"Nenhuma tarefa ainda. Crie a primeira com <strong>＋ Nova tarefa</strong>.");
+}
+function renderAreas(){
+  $("#areaList").innerHTML=state.areas.map(function(a){
+    return '<div class="row" style="margin:8px 0">'
+      +'<input type="color" value="'+esc(a.color)+'" data-area-color="'+a.id+'" aria-label="Cor de '+esc(a.name)+'" style="width:48px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface)">'
+      +'<input type="text" class="grow" value="'+esc(a.name)+'" data-area-name="'+a.id+'" aria-label="Nome da área">'
+      +'<button class="icon-btn" data-area-del="'+a.id+'" aria-label="Excluir área">✕</button></div>';
+  }).join("");
+  var open=state.tasks.filter(function(t){return !isDoneGeneral(t)});
+  var max=Math.max(1,Math.max.apply(null,state.areas.map(function(a){
+    return open.filter(function(t){return t.areaId===a.id}).length}).concat([0])));
+  $("#areaWeight").innerHTML=state.areas.map(function(a){
+    var mine=open.filter(function(t){return t.areaId===a.id});
+    var mins=mine.reduce(function(s,t){return s+(+t.duration||45)},0);
+    return '<div class="weight-row"><span>'+esc(a.name)+'</span>'
+      +'<span class="weight-track"><i style="width:'+Math.round(mine.length/max*100)+"%;background:"+esc(a.color)+'"></i></span>'
+      +"<span>"+mine.length+" · "+mins+"min</span></div>";
+  }).join("")+(open.length?"":'<p class="muted">Sem tarefas abertas — peso zero em tudo. 🌿</p>');
+}
+
+/* ========= render: Semana ========= */
+function renderWeek(){
+  var monday=addDays(mondayOf(todayStr()),ui.weekOffset*7);
+  $("#weekLabel").textContent=fmtBR(monday)+" a "+fmtBR(addDays(monday,6));
+  $("#weekGrid").innerHTML=[0,1,2,3,4,5,6].map(function(i){
+    var ds=addDays(monday,i),d=parseDate(ds);
+    var list=sortedTasks(state.tasks.filter(function(t){return occursOn(t,ds)}));
+    return '<div class="day'+(ds===todayStr()?" today":"")+'"><h3>'+WD[d.getDay()]
+      +' <span class="dnum">'+pad(d.getDate())+"/"+pad(d.getMonth()+1)+"</span></h3>"
+      +(list.length?list.map(function(t){return taskHTML(t,ds,true)}).join("")
+                   :'<p class="muted" style="margin:6px 0">Livre</p>')
+      +"</div>";
+  }).join("");
+}
+
+/* ========= render: Progresso ========= */
+function completionsOn(ds){
+  return state.tasks.filter(function(t){return isDoneOn(t,ds)}).length;
+}
+function focusOn(ds){
+  return state.focusLog.filter(function(f){return f.date===ds})
+    .reduce(function(s,f){return s+f.minutes},0);
+}
+function renderStats(){
+  var today=todayStr();
+  $("#statToday").textContent=completionsOn(today);
+  var streak=0,ds=today;
+  if(completionsOn(ds)===0)ds=addDays(ds,-1);
+  while(completionsOn(ds)>0){streak++;ds=addDays(ds,-1)}
+  $("#statStreak").textContent=streak;
+  var monday=mondayOf(today),weekDone=0,weekFocus=0;
+  for(var i=0;i<7;i++){weekDone+=completionsOn(addDays(monday,i));weekFocus+=focusOn(addDays(monday,i))}
+  $("#statFocus").textContent=weekFocus>=60?Math.floor(weekFocus/60)+"h"+pad(weekFocus%60):weekFocus+" min";
+  $("#statWeek").textContent="Nesta semana: "+weekDone+" tarefa(s) concluída(s) e "+weekFocus+" min de foco registrado.";
+  var days=[],max=1;
+  for(var j=6;j>=0;j--){var d2=addDays(today,-j);var c=completionsOn(d2);days.push({ds:d2,c:c});if(c>max)max=c}
+  $("#statBars").innerHTML=days.map(function(x){
+    var d=parseDate(x.ds);
+    return '<div class="bar-col"><div>'+x.c+'</div><div class="bar" style="height:'+Math.max(4,Math.round(x.c/max*84))+'px"></div>'
+      +"<div>"+WD[d.getDay()].slice(0,3)+"<br>"+pad(d.getDate())+"/"+pad(d.getMonth()+1)+"</div></div>";
+  }).join("");
+  $("#focusTodayLabel").textContent="Foco registrado hoje: "+focusOn(today)+" min.";
+}
+function renderReview(){
+  var r=state.reviews[weekKey()]||{wins:"",learn:"",next:"",energy:3};
+  if(document.activeElement.id!=="revWins")$("#revWins").value=r.wins||"";
+  if(document.activeElement.id!=="revLearn")$("#revLearn").value=r.learn||"";
+  if(document.activeElement.id!=="revNext")$("#revNext").value=r.next||"";
+  $("#revEnergy").value=r.energy||3;$("#revEnergyVal").textContent=r.energy||3;
+}
+function renderPomoTasks(){
+  var cur=$("#pomoTask").value;
+  var open=sortedTasks(state.tasks.filter(function(t){return !isDoneGeneral(t)}));
+  $("#pomoTask").innerHTML='<option value="">Sem tarefa (foco livre)</option>'+open.map(function(t){
+    return '<option value="'+t.id+'">'+esc(t.title)+"</option>"}).join("");
+  if(cur)$("#pomoTask").value=cur;
+}
+function render(){
+  renderToday();renderBrain();renderWeekPrioInputs();renderFilters();
+  renderAll();renderAreas();renderWeek();renderStats();renderReview();renderPomoTasks();
+}
+
+/* ========= ações nas tarefas ========= */
+function moveTask(id,dir){
+  var list=sortedTasks(state.tasks);
+  var i=list.findIndex(function(t){return t.id===id});
+  var j=i+dir;if(i<0||j<0||j>=list.length)return;
+  var tmp=list[i].order;list[i].order=list[j].order;list[j].order=tmp;
+  if(list[i].order===list[j].order){list[j].order+=dir}
+  save();render();
+}
+document.addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-act],[data-suggest],[data-brain-prio],[data-brain-convert],[data-brain-del],[data-area-del]");
+  if(!el)return;
+  if(el.dataset.suggest!=null){
+    var s=SUGGESTIONS[+el.dataset.suggest];
+    var area=state.areas.find(function(a){return a.id===s.area})||state.areas[0];
+    newTask({title:s.title,areaId:area&&area.id,date:todayStr(),kind:s.kind||"tarefa"});
+    save();render();toast("Adicionado para hoje: "+s.title);return;
+  }
+  if(el.dataset.brainPrio){
+    var parts=el.dataset.brainPrio.split(":");
+    var b=state.brain.find(function(x){return x.id===parts[0]});
+    if(b)b.priority=parts[1];save();renderBrain();return;
+  }
+  if(el.dataset.brainConvert){
+    var item=state.brain.find(function(x){return x.id===el.dataset.brainConvert});
+    if(item){newTask({title:item.text,priority:item.priority,date:todayStr()});
+      state.brain=state.brain.filter(function(x){return x.id!==item.id});
+      save();render();toast("Virou tarefa de hoje ✓")}return;
+  }
+  if(el.dataset.brainDel){
+    state.brain=state.brain.filter(function(x){return x.id!==el.dataset.brainDel});
+    save();renderBrain();return;
+  }
+  if(el.dataset.areaDel){
+    if(state.areas.length<=1){toast("Mantenha pelo menos uma área.");return}
+    var fallback=state.areas.find(function(a){return a.id!==el.dataset.areaDel});
+    state.tasks.forEach(function(t){if(t.areaId===el.dataset.areaDel)t.areaId=fallback.id});
+    state.areas=state.areas.filter(function(a){return a.id!==el.dataset.areaDel});
+    save();render();return;
+  }
+  var act=el.dataset.act,id=el.dataset.id,t=taskById(id);
+  if(!t)return;
+  if(act==="toggle"){
+    var ds=el.dataset.ctx||todayStr();
+    t.doneDates=t.doneDates||[];
+    var i=t.doneDates.indexOf(ds);
+    if(i>=0)t.doneDates.splice(i,1);else{t.doneDates.push(ds);toast("Concluído ✓ "+t.title)}
+    save();render();
+  }else if(act==="sub"){
+    var sub=(t.subtasks||[]).find(function(s){return s.id===el.dataset.sub});
+    if(sub)sub.done=!sub.done;save();render();
+  }else if(act==="up"){moveTask(id,-1)}
+  else if(act==="down"){moveTask(id,1)}
+  else if(act==="edit"){openEditor(t)}
+  else if(act==="focus"){
+    switchTab("foco");$("#pomoTask").value=id;updatePomoLabel();
+    toast("Bloco pronto para: "+t.title);
+  }
+});
+/* arrastar para reordenar */
+var dragId=null;
+document.addEventListener("dragstart",function(ev){
+  var card=ev.target.closest("[data-task]");if(!card)return;
+  dragId=card.dataset.task;card.classList.add("dragging");
+});
+document.addEventListener("dragend",function(){
+  document.querySelectorAll(".dragging").forEach(function(c){c.classList.remove("dragging")});dragId=null;
+});
+document.addEventListener("dragover",function(ev){
+  var card=ev.target.closest("[data-task]");
+  if(card&&dragId&&card.dataset.task!==dragId)ev.preventDefault();
+});
+document.addEventListener("drop",function(ev){
+  var card=ev.target.closest("[data-task]");
+  if(!card||!dragId||card.dataset.task===dragId)return;
+  ev.preventDefault();
+  var list=sortedTasks(state.tasks);
+  var from=list.findIndex(function(t){return t.id===dragId});
+  var to=list.findIndex(function(t){return t.id===card.dataset.task});
+  var moved=list.splice(from,1)[0];list.splice(to,0,moved);
+  list.forEach(function(t,i){t.order=i});
+  save();render();
+});
+
+/* ========= formulários ========= */
+$("#quickForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var title=$("#quickTitle").value.trim();if(!title)return;
+  newTask({title:title,areaId:$("#quickArea").value,date:todayStr()});
+  $("#quickTitle").value="";save();render();toast("Adicionado para hoje ✓");
+});
+$("#brainForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var text=$("#brainText").value.trim();if(!text)return;
+  state.brain.unshift({id:uid(),text:text,priority:"importante"});
+  $("#brainText").value="";save();renderBrain();
+});
+$("#dismissSuggest").addEventListener("click",function(){
+  state.suggestionsDismissed=true;save();renderToday();
+});
+document.addEventListener("input",function(ev){
+  var el=ev.target;
+  if(el.dataset&&el.dataset.prio!=null){
+    var key=weekKey();
+    if(!state.weekPriorities[key])state.weekPriorities[key]=["","",""];
+    state.weekPriorities[key][+el.dataset.prio]=el.value;save();renderWeekPrioToday();
+  }
+  if(el.dataset&&el.dataset.areaName){
+    var a=state.areas.find(function(x){return x.id===el.dataset.areaName});
+    if(a){a.name=el.value;save()}
+  }
+  if(el.id==="searchInput"){ui.search=el.value;renderAll()}
+  if(["revWins","revLearn","revNext"].indexOf(el.id)>=0){
+    var k=weekKey();
+    if(!state.reviews[k])state.reviews[k]={wins:"",learn:"",next:"",energy:3};
+    state.reviews[k][{revWins:"wins",revLearn:"learn",revNext:"next"}[el.id]]=el.value;save();
+  }
+});
+document.addEventListener("change",function(ev){
+  var el=ev.target;
+  if(el.dataset&&el.dataset.areaColor){
+    var a=state.areas.find(function(x){return x.id===el.dataset.areaColor});
+    if(a){a.color=el.value;save();render()}
+  }
+  if(el.id==="filterArea"){ui.filterArea=el.value;renderAll()}
+  if(el.id==="filterPriority"){ui.filterPriority=el.value;renderAll()}
+  if(el.id==="filterTag"){ui.filterTag=el.value;renderAll()}
+  if(el.id==="revEnergy"){
+    var k=weekKey();
+    if(!state.reviews[k])state.reviews[k]={wins:"",learn:"",next:"",energy:3};
+    state.reviews[k].energy=+el.value;$("#revEnergyVal").textContent=el.value;save();
+  }
+});
+$("#areaForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var name=$("#areaName").value.trim();if(!name)return;
+  state.areas.push({id:uid(),name:name,color:$("#areaColor").value});
+  $("#areaName").value="";save();render();
+});
+
+/* ========= editor de tarefa ========= */
+var dialog=$("#taskDialog"),pickedDays=[];
+function renderDaysPick(){
+  $("#daysPick").innerHTML=[1,2,3,4,5,6,0].map(function(d){
+    return '<button type="button" data-day="'+d+'" class="'+(pickedDays.indexOf(d)>=0?"on":"")+'" aria-label="'+WD[d]+'">'+WD_SHORT[d]+"</button>";
+  }).join("");
+}
+$("#daysPick").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-day]");if(!b)return;
+  var d=+b.dataset.day,i=pickedDays.indexOf(d);
+  if(i>=0)pickedDays.splice(i,1);else pickedDays.push(d);
+  renderDaysPick();
+});
+$("#fRecurrence").addEventListener("change",function(){
+  $("#daysField").hidden=this.value!=="weekly";
+});
+function openEditor(t){
+  $("#dialogTitle").textContent=t?"Editar tarefa":"Nova tarefa";
+  $("#fId").value=t?t.id:"";
+  $("#fTitle").value=t?t.title:"";
+  renderFilters();
+  $("#fArea").value=t?t.areaId:(state.areas[0]&&state.areas[0].id);
+  $("#fPriority").value=t?t.priority:"importante";
+  $("#fKind").value=t?(t.kind||"tarefa"):"tarefa";
+  $("#fDuration").value=t?(t.duration||45):45;
+  $("#fDate").value=t?(t.date||""):todayStr();
+  $("#fTime").value=t?(t.time||""):"";
+  $("#fReminder").value=t?(t.reminder||""):"";
+  $("#fTags").value=t?(t.tags||[]).join(", "):"";
+  $("#fRecurrence").value=t&&t.recurrence?t.recurrence.type:"none";
+  pickedDays=t&&t.recurrence?(t.recurrence.days||[]).slice():[1,2,3,4,5];
+  $("#daysField").hidden=$("#fRecurrence").value!=="weekly";
+  renderDaysPick();
+  $("#fSubtasks").value=t?(t.subtasks||[]).map(function(s){return s.title}).join("\n"):"";
+  $("#fNotes").value=t?(t.notes||""):"";
+  $("#deleteTaskBtn").style.visibility=t?"visible":"hidden";
+  if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
+}
+$("#newTaskBtn").addEventListener("click",function(){openEditor(null)});
+$("#cancelDialog").addEventListener("click",function(){dialog.close()});
+$("#deleteTaskBtn").addEventListener("click",function(){
+  var id=$("#fId").value;
+  state.tasks=state.tasks.filter(function(t){return t.id!==id});
+  dialog.close();save();render();toast("Tarefa excluída.");
+});
+$("#taskForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var title=$("#fTitle").value.trim();if(!title)return;
+  var subLines=$("#fSubtasks").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+  var id=$("#fId").value,existing=id?taskById(id):null;
+  var oldSubs=existing?(existing.subtasks||[]):[];
+  var subtasks=subLines.map(function(line){
+    var found=oldSubs.find(function(s){return s.title===line});
+    return found||{id:uid(),title:line,done:false};
+  });
+  var data={
+    title:title,areaId:$("#fArea").value,priority:$("#fPriority").value,
+    kind:$("#fKind").value,duration:+$("#fDuration").value||45,
+    date:$("#fDate").value,time:$("#fTime").value,reminder:$("#fReminder").value,
+    tags:$("#fTags").value.split(",").map(function(s){return s.trim().replace(/^#/,"")}).filter(Boolean),
+    recurrence:{type:$("#fRecurrence").value,days:pickedDays.slice()},
+    subtasks:subtasks,notes:$("#fNotes").value.trim()
   };
-  var AREAS = ["", "Trabalho", "Faculdade", "Casa", "Saúde", "Pessoal", "Outro"];
-  var PESOS = ["", "Leve", "Médio", "Pesado"];
-  var DAYS = [
-    {short:"Seg", full:"Segunda-feira"},
-    {short:"Ter", full:"Terça-feira"},
-    {short:"Qua", full:"Quarta-feira"},
-    {short:"Qui", full:"Quinta-feira"},
-    {short:"Sex", full:"Sexta-feira"},
-    {short:"Sáb", full:"Sábado"},
-    {short:"Dom", full:"Domingo"}
-  ];
-  var DURATIONS = ["40 min", "45 min", "50 min", "30 min", "60 min"];
+  if(existing)Object.assign(existing,data);else newTask(data);
+  dialog.close();save();render();toast("Tarefa salva ✓");
+});
 
-  var items = [];
-  var blocksByDay = {};
-  var currentDay = 0;
-  var nextId = 1;
+/* ========= abas e semana ========= */
+function switchTab(name){
+  ui.tab=name;
+  document.querySelectorAll("nav.tabs button").forEach(function(b){
+    b.setAttribute("aria-selected",b.dataset.tab===name?"true":"false")});
+  document.querySelectorAll("section.view").forEach(function(s){
+    s.classList.toggle("active",s.id==="view-"+name)});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.addEventListener("click",function(){switchTab(b.dataset.tab)});
+});
+$("#weekPrev").addEventListener("click",function(){ui.weekOffset--;renderWeek()});
+$("#weekNext").addEventListener("click",function(){ui.weekOffset++;renderWeek()});
+$("#weekToday").addEventListener("click",function(){ui.weekOffset=0;renderWeek()});
 
-  var itemsEl = document.getElementById("items");
-  var blocksEl = document.getElementById("blocks");
-  var daysEl = document.getElementById("days");
-  var toastEl = document.getElementById("toast");
-  var toastTimer = null;
-
-  function toast(msg){
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
-  }
-  function el(tag, cls, text){
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
-  function trashSvg(){
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
-  }
-  function makeSelect(options, value, labelText){
-    var wrap = el("div");
-    var lab = el("label", null, labelText);
-    var sel = el("select");
-    options.forEach(function(opt){
-      var o = el("option", null, opt === "" ? "—" : opt);
-      o.value = opt;
-      sel.appendChild(o);
+/* ========= pomodoro ========= */
+var pomo={phase:"idle",remaining:state.settings.focusMin*60,endAt:0,timer:null};
+function fmtClock(sec){return pad(Math.floor(sec/60))+":"+pad(sec%60)}
+function updatePomoLabel(){
+  var t=taskById($("#pomoTask").value);
+  $("#pomoTaskLabel").textContent=t?("Focando em: "+t.title):"Escolha uma tarefa e comece um bloco.";
+}
+function drawPomo(){
+  $("#pomoTime").textContent=fmtClock(Math.max(0,pomo.remaining));
+  $("#pomoPhase").textContent={idle:"Pronto para focar",focus:"🎯 Foco",break:"☕ Pausa",paused:"⏸ Pausado"}[pomo.phase];
+  $("#pomoStart").textContent=pomo.phase==="paused"?"▶ Continuar":"▶ Começar";
+}
+function beep(){
+  if(!state.settings.sound)return;
+  try{
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.25,0.5].forEach(function(off){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.18,ctx.currentTime+off);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+off+0.22);
+      o.start(ctx.currentTime+off);o.stop(ctx.currentTime+off+0.25);
     });
-    sel.value = value || "";
-    lab.appendChild(sel);
-    wrap.appendChild(lab);
-    return {wrap: wrap, select: sel};
+  }catch(e){}
+  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+}
+function pomoTick(){
+  pomo.remaining=Math.round((pomo.endAt-Date.now())/1000);
+  if(pomo.remaining>0){drawPomo();return}
+  clearInterval(pomo.timer);pomo.timer=null;beep();
+  if(pomo.phase==="focus"){
+    var mins=state.settings.focusMin;
+    state.focusLog.push({date:todayStr(),minutes:mins,taskId:$("#pomoTask").value||""});
+    var t=taskById($("#pomoTask").value);
+    if(t)t.focusMinutes=(t.focusMinutes||0)+mins;
+    save();renderStats();renderToday();renderAll();
+    toast("Bloco concluído! "+mins+" min de foco registrados. Hora da pausa ☕");
+    notify("Minha Rotina","Bloco de foco concluído. Hora da pausa!");
+    pomo.phase="break";pomo.remaining=state.settings.breakMin*60;
+    pomo.endAt=Date.now()+pomo.remaining*1000;
+    pomo.timer=setInterval(pomoTick,500);drawPomo();
+  }else{
+    toast("Pausa terminou. Bora para o próximo bloco? 🌿");
+    notify("Minha Rotina","Pausa terminou. Pronto para o próximo bloco?");
+    pomo.phase="idle";pomo.remaining=state.settings.focusMin*60;drawPomo();
   }
+}
+$("#pomoStart").addEventListener("click",function(){
+  if(pomo.phase==="idle"||pomo.phase==="break"&&!pomo.timer){
+    if(pomo.phase==="idle"){pomo.phase="focus";pomo.remaining=state.settings.focusMin*60}
+  }else if(pomo.phase==="paused"){pomo.phase=pomo._was||"focus"}
+  pomo.endAt=Date.now()+pomo.remaining*1000;
+  clearInterval(pomo.timer);pomo.timer=setInterval(pomoTick,500);
+  updatePomoLabel();drawPomo();
+});
+$("#pomoPause").addEventListener("click",function(){
+  if(!pomo.timer)return;
+  pomo.remaining=Math.max(0,Math.round((pomo.endAt-Date.now())/1000));
+  pomo._was=pomo.phase;pomo.phase="paused";
+  clearInterval(pomo.timer);pomo.timer=null;drawPomo();
+});
+$("#pomoReset").addEventListener("click",function(){
+  clearInterval(pomo.timer);pomo.timer=null;pomo.phase="idle";
+  pomo.remaining=state.settings.focusMin*60;drawPomo();
+});
+$("#pomoTask").addEventListener("change",updatePomoLabel);
+$("#focusRange").addEventListener("input",function(){
+  state.settings.focusMin=+this.value;$("#focusVal").textContent=this.value;
+  if(pomo.phase==="idle"){pomo.remaining=state.settings.focusMin*60;drawPomo()}
+  save();
+});
+$("#breakRange").addEventListener("input",function(){
+  state.settings.breakMin=+this.value;$("#breakVal").textContent=this.value;save();
+});
+$("#soundToggle").addEventListener("change",function(){
+  state.settings.sound=this.checked;save();
+});
 
-  /* ---------- passo 1: itens ---------- */
-  function addItem(focus, data){
-    var item = {id: nextId++, text:"", area:"", prazo:"", peso:"", grupo:""};
-    items.push(item);
-
-    var row = el("div", "item-row");
-    row.dataset.id = item.id;
-
-    var top = el("div", "item-top");
-    var textWrap = el("div");
-    var textLab = el("label", null, "O que está pesando?");
-    var textInput = el("textarea");
-    textInput.rows = 2;
-    textInput.placeholder = "Ex.: prova de Cálculo, relatório do trabalho…";
-    textInput.setAttribute("autocomplete", "off");
-    textLab.appendChild(textInput);
-    textWrap.appendChild(textLab);
-
-    var removeBtn = el("button", "icon-btn");
-    removeBtn.type = "button";
-    removeBtn.innerHTML = trashSvg();
-    removeBtn.setAttribute("aria-label", "Remover item");
-    removeBtn.style.marginTop = "26px";
-    top.appendChild(textWrap);
-    top.appendChild(removeBtn);
-    row.appendChild(top);
-
-    var grid = el("div", "item-grid");
-    var areaSel = makeSelect(AREAS, "", "Área");
-    var prazoWrap = el("div");
-    var prazoLab = el("label", null, "Prazo");
-    var prazoInput = el("input");
-    prazoInput.type = "text";
-    prazoInput.placeholder = "Ex.: sexta";
-    prazoInput.setAttribute("autocomplete", "off");
-    prazoLab.appendChild(prazoInput);
-    prazoWrap.appendChild(prazoLab);
-    var pesoSel = makeSelect(PESOS, "", "Peso");
-    var grupoWrap = el("div");
-    var grupoLab = el("label", null, "Para onde vai?");
-    var grupoSel = el("select");
-    Object.keys(GROUPS).forEach(function(key){
-      var o = el("option", null, GROUPS[key]);
-      o.value = key;
-      grupoSel.appendChild(o);
-    });
-    grupoLab.appendChild(grupoSel);
-    grupoWrap.appendChild(grupoLab);
-
-    grid.appendChild(areaSel.wrap);
-    grid.appendChild(prazoWrap);
-    grid.appendChild(pesoSel.wrap);
-    grid.appendChild(grupoWrap);
-    row.appendChild(grid);
-    itemsEl.appendChild(row);
-
-    textInput.addEventListener("input", function(){ item.text = textInput.value; updateTriage(); });
-    areaSel.select.addEventListener("change", function(){ item.area = areaSel.select.value; updateTriage(); });
-    prazoInput.addEventListener("input", function(){ item.prazo = prazoInput.value; updateTriage(); });
-    pesoSel.select.addEventListener("change", function(){ item.peso = pesoSel.select.value; updateTriage(); });
-    grupoSel.addEventListener("change", function(){ item.grupo = grupoSel.value; updateTriage(); });
-    removeBtn.addEventListener("click", function(){
-      items = items.filter(function(i){ return i.id !== item.id; });
-      row.remove();
-      if (!items.length) addItem(false);
-      updateTriage();
-    });
-
-    item._grupoSelect = grupoSel;
-    if (data){
-      item.text = data.text || ""; item.area = data.area || ""; item.prazo = data.prazo || ""; item.peso = data.peso || ""; item.grupo = data.grupo || "";
-      textInput.value = item.text; areaSel.select.value = item.area; prazoInput.value = item.prazo; pesoSel.select.value = item.peso; grupoSel.value = item.grupo;
-    }
-    item._textInput = textInput;
-    if (focus) textInput.focus();
-    return item;
+/* ========= lembretes / notificações ========= */
+function notify(title,body){
+  if("Notification" in window&&Notification.permission==="granted"){
+    try{new Notification(title,{body:body})}catch(e){}
   }
-
-  /* ---------- passo 2: triagem ---------- */
-  function metaLine(item){
-    var parts = [];
-    if (item.area) parts.push(item.area);
-    if (item.prazo.trim()) parts.push("prazo: " + item.prazo.trim());
-    if (item.peso) parts.push("peso " + item.peso.toLowerCase());
-    return parts.join(" · ");
-  }
-  function updateTriage(){
-    ["urgente", "importante", "esperar"].forEach(function(key){
-      var container = document.getElementById("group-" + key);
-      var list = items.filter(function(i){ return i.grupo === key && i.text.trim(); });
-      document.getElementById("count-" + key).textContent = list.length;
-      container.innerHTML = "";
-      if (!list.length){
-        container.appendChild(el("p", "group-empty", "Nada aqui ainda. Classifique um item no passo 1 para ele aparecer neste grupo."));
-        return;
-      }
-      list.forEach(function(item){
-        var card = el("div", "group-item");
-        card.appendChild(el("p", "t", item.text.trim()));
-        var meta = metaLine(item);
-        if (meta) card.appendChild(el("p", "meta", meta));
-        var sel = el("select");
-        sel.setAttribute("aria-label", "Mudar de grupo: " + item.text.trim());
-        Object.keys(GROUPS).forEach(function(k){
-          var o = el("option", null, GROUPS[k]);
-          o.value = k;
-          sel.appendChild(o);
-        });
-        sel.value = item.grupo;
-        sel.addEventListener("change", function(){
-          item.grupo = sel.value;
-          if (item._grupoSelect) item._grupoSelect.value = sel.value;
-          updateTriage();
-        });
-        card.appendChild(sel);
-        container.appendChild(card);
-      });
-    });
-
-    var pending = items.filter(function(i){ return i.text.trim() && !i.grupo; }).length;
-    var note = document.getElementById("unclassified");
-    if (pending){
-      note.textContent = pending === 1
-        ? "Falta classificar 1 item do passo 1. Escolha o grupo dele para a cabeça poder descansar."
-        : "Faltam classificar " + pending + " itens do passo 1. Escolha o grupo de cada um para a cabeça poder descansar.";
-      note.classList.add("show");
-    } else {
-      note.classList.remove("show");
-    }
-
-    var dl = document.getElementById("priorityOptions");
-    dl.innerHTML = "";
-    items.forEach(function(i){
-      if (i.text.trim()){
-        var o = el("option");
-        o.value = i.text.trim();
-        dl.appendChild(o);
-      }
-    });
-  }
-
-  /* ---------- passo 3: blocos ---------- */
-  DAYS.forEach(function(_, idx){ blocksByDay[idx] = []; });
-
-  function newBlock(dayIdx){
-    var block = {id: nextId++, time:"", duration:"40 min", task:"", pause:"", done:false};
-    blocksByDay[dayIdx].push(block);
-    return block;
-  }
-  function filledBlocks(dayIdx){
-    return blocksByDay[dayIdx].filter(function(b){ return b.task.trim(); });
-  }
-  function renderDays(){
-    daysEl.innerHTML = "";
-    DAYS.forEach(function(day, idx){
-      var filled = filledBlocks(idx);
-      var done = filled.filter(function(b){ return b.done; }).length;
-      var btn = el("button", "day-btn");
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", idx === currentDay ? "true" : "false");
-      btn.setAttribute("aria-label", day.full + (filled.length ? ", " + done + " de " + filled.length + " blocos feitos" : ""));
-      btn.appendChild(document.createTextNode(day.short));
-      btn.appendChild(el("small", null, filled.length ? done + "/" + filled.length : "—"));
-      btn.addEventListener("click", function(){
-        currentDay = idx;
-        renderDays();
-        renderBlocks();
-      });
-      daysEl.appendChild(btn);
-    });
-  }
-  function updateProgress(){
-    var total = 0, done = 0;
-    DAYS.forEach(function(_, idx){
-      var filled = filledBlocks(idx);
-      total += filled.length;
-      done += filled.filter(function(b){ return b.done; }).length;
-    });
-    document.getElementById("progressText").textContent = done + " de " + total + (total === 1 ? " bloco feito" : " blocos feitos");
-    document.getElementById("progressFill").style.width = total ? Math.round(done / total * 100) + "%" : "0";
-    var filledToday = filledBlocks(currentDay);
-    document.getElementById("dayHint").textContent = filledToday.length
-      ? filledToday.filter(function(b){ return b.done; }).length + " de " + filledToday.length + " feitos neste dia"
-      : "Nenhum bloco preenchido ainda — comece pelo mais urgente.";
-  }
-  function renderBlocks(){
-    document.getElementById("dayName").textContent = DAYS[currentDay].full;
-    blocksEl.innerHTML = "";
-    blocksByDay[currentDay].forEach(function(block){
-      var card = el("div", "block" + (block.done ? " done" : ""));
-
-      var top = el("div", "block-top");
-      var timeWrap = el("div");
-      var timeLab = el("label", null, "Horário");
-      var timeInput = el("input");
-      timeInput.type = "time";
-      timeInput.value = block.time;
-      timeLab.appendChild(timeInput);
-      timeWrap.appendChild(timeLab);
-
-      var durSel = makeSelect(DURATIONS, block.duration, "Duração");
-
-      var removeBtn = el("button", "icon-btn");
-      removeBtn.type = "button";
-      removeBtn.innerHTML = trashSvg();
-      removeBtn.setAttribute("aria-label", "Remover bloco");
-      removeBtn.style.marginTop = "26px";
-
-      top.appendChild(timeWrap);
-      top.appendChild(durSel.wrap);
-      top.appendChild(removeBtn);
-      card.appendChild(top);
-
-      var grid = el("div", "block-grid");
-      var taskWrap = el("div");
-      var taskLab = el("label", null, "Tarefa do bloco (uma só)");
-      var taskInput = el("input", "task-input");
-      taskInput.type = "text";
-      taskInput.placeholder = "Ex.: revisar lista de exercícios de Álgebra";
-      taskInput.value = block.task;
-      taskInput.setAttribute("autocomplete", "off");
-      taskLab.appendChild(taskInput);
-      taskWrap.appendChild(taskLab);
-
-      var pauseWrap = el("div");
-      var pauseLab = el("label", null, "Pausa depois");
-      var pauseInput = el("input");
-      pauseInput.type = "text";
-      pauseInput.placeholder = "Ex.: 10 min, água e alongar";
-      pauseInput.value = block.pause;
-      pauseInput.setAttribute("autocomplete", "off");
-      pauseLab.appendChild(pauseInput);
-      pauseWrap.appendChild(pauseLab);
-
-      var doneBtn = el("button", "done-btn");
-      doneBtn.type = "button";
-      doneBtn.setAttribute("aria-pressed", block.done ? "true" : "false");
-      doneBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' + (block.done ? "Feito" : "Marcar feito");
-
-      grid.appendChild(taskWrap);
-      grid.appendChild(pauseWrap);
-      grid.appendChild(doneBtn);
-      card.appendChild(grid);
-      blocksEl.appendChild(card);
-
-      timeInput.addEventListener("input", function(){ block.time = timeInput.value; });
-      durSel.select.addEventListener("change", function(){ block.duration = durSel.select.value; });
-      taskInput.addEventListener("input", function(){ block.task = taskInput.value; renderDays(); updateProgress(); });
-      pauseInput.addEventListener("input", function(){ block.pause = pauseInput.value; });
-      doneBtn.addEventListener("click", function(){
-        block.done = !block.done;
-        renderBlocks();
-        renderDays();
-        updateProgress();
-        if (block.done && block.task.trim()) toast("Bloco feito. Agora a pausa — ela faz parte do plano.");
-      });
-      removeBtn.addEventListener("click", function(){
-        blocksByDay[currentDay] = blocksByDay[currentDay].filter(function(b){ return b.id !== block.id; });
-        if (!blocksByDay[currentDay].length) newBlock(currentDay);
-        renderBlocks();
-        renderDays();
-        updateProgress();
-      });
-    });
-    updateProgress();
-  }
-
-  /* ---------- exportar ---------- */
-  function val(id){ return document.getElementById(id).value.trim(); }
-  function buildText(){
-    var lines = [];
-    lines.push("LISTA DE ORGANIZAÇÃO DA ROTINA");
-    var start = val("weekStart"), end = val("weekEnd");
-    if (start || end) lines.push("Semana: " + (start || "?") + " a " + (end || "?"));
-    if (val("weekPhrase")) lines.push("Frase da semana: " + val("weekPhrase"));
-    lines.push("");
-
-    lines.push("1) TIRAR TUDO DA CABEÇA");
-    var filled = items.filter(function(i){ return i.text.trim(); });
-    if (!filled.length) lines.push("- (em branco)");
-    filled.forEach(function(i){
-      var meta = metaLine(i);
-      lines.push("- " + i.text.trim() + (meta ? " (" + meta + ")" : "") + " [" + GROUPS[i.grupo] + "]");
-    });
-    lines.push("");
-
-    lines.push("2) SEPARAR EM TRÊS GRUPOS");
-    [["urgente","Urgente e importante"],["importante","Importante, não urgente"],["esperar","Pode esperar"]].forEach(function(pair){
-      lines.push(pair[1] + ":");
-      var list = filled.filter(function(i){ return i.grupo === pair[0]; });
-      if (!list.length) lines.push("  - (nada)");
-      list.forEach(function(i){ lines.push("  - " + i.text.trim()); });
-    });
-    var pending = filled.filter(function(i){ return !i.grupo; });
-    if (pending.length){
-      lines.push("Ainda não classificado:");
-      pending.forEach(function(i){ lines.push("  - " + i.text.trim()); });
-    }
-    lines.push("");
-    lines.push("Prioridades da semana:");
-    [1,2,3].forEach(function(n){
-      lines.push(n + ". " + (val("priority" + n) || "(em branco)"));
-    });
-    lines.push("");
-
-    lines.push("3) BLOCOS DA SEMANA");
-    DAYS.forEach(function(day, idx){
-      lines.push(day.full + ":");
-      var list = filledBlocks(idx);
-      if (!list.length) lines.push("  - (sem blocos)");
-      list.forEach(function(b){
-        var parts = [];
-        if (b.time) parts.push(b.time);
-        parts.push(b.duration);
-        parts.push(b.task.trim());
-        if (b.pause.trim()) parts.push("pausa: " + b.pause.trim());
-        lines.push("  [" + (b.done ? "x" : " ") + "] " + parts.join(" · "));
-      });
-    });
-    lines.push("");
-
-    lines.push("4) SONO, PAUSAS E RESPIRO");
-    if (val("sleepGoal")) lines.push("Meta de sono: " + val("sleepGoal"));
-    if (val("sleepTime")) lines.push("Dormir às: " + val("sleepTime"));
-    if (val("wakeTime")) lines.push("Acordar às: " + val("wakeTime"));
-    if (val("breakPlan")) lines.push("Pausa entre blocos: " + val("breakPlan"));
-    if (val("freeTime")) lines.push("Tempo sem obrigação: " + val("freeTime"));
-    lines.push("");
-
-    lines.push("HÁBITOS DA SEMANA");
-    habits.forEach(function(h){ if (h.name.trim()) lines.push("- " + h.name.trim() + ": " + h.days.filter(Boolean).length + "/7 dias"); });
-    lines.push("");
-    lines.push("5) REVISÃO DA SEMANA");
-    lines.push("O que funcionou: " + (val("reviewWorked") || "(em branco)"));
-    lines.push("O que ajustar: " + (val("reviewAdjust") || "(em branco)"));
-    lines.push("Uma coisa para deixar mais leve: " + (val("reviewLighten") || "(em branco)"));
-    lines.push("");
-    lines.push("Um bloco de cada vez. O resto espera na lista.");
-    return lines.join("\n");
-  }
-
-  document.getElementById("downloadBtn").addEventListener("click", function(){
-    var blob = new Blob([buildText()], {type: "text/plain;charset=utf-8"});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "lista-organizacao-rotina.txt";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-    toast("Lista baixada. Guarde o arquivo onde você encontra fácil.");
-  });
-
-  document.getElementById("copyBtn").addEventListener("click", function(){
-    var text = buildText();
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      ta.remove();
-      toast(ok ? "Lista copiada. Cole onde quiser guardar." : "Não consegui copiar aqui — use o botão Baixar lista.");
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){
-        toast("Lista copiada. Cole onde quiser guardar.");
-      }, fallback);
-    } else {
-      fallback();
+}
+function refreshNotifyStatus(){
+  $("#notifyStatus").textContent=("Notification" in window)
+    ? "Status: "+{granted:"permitidas ✓",denied:"bloqueadas no navegador",default:"ainda não solicitadas"}[Notification.permission]
+    : "Este navegador não suporta notificações — os avisos dentro do app continuam funcionando.";
+}
+$("#notifyBtn").addEventListener("click",function(){
+  if(!("Notification" in window)){toast("Notificações não suportadas aqui.");return}
+  Notification.requestPermission().then(function(){refreshNotifyStatus()});
+});
+var notified={};
+function checkReminders(){
+  var d=new Date(),now=pad(d.getHours())+":"+pad(d.getMinutes()),today=todayStr();
+  state.tasks.forEach(function(t){
+    if(!t.reminder||!occursOn(t,today)||isDoneOn(t,today))return;
+    var key=t.id+today+t.reminder;
+    if(notified[key])return;
+    var diff=(d.getHours()*60+d.getMinutes())-(+t.reminder.slice(0,2)*60+ +t.reminder.slice(3,5));
+    if(diff>=0&&diff<=120){
+      notified[key]=1;
+      toast("🔔 Lembrete: "+t.title+" ("+t.reminder+")");
+      notify("🔔 Minha Rotina",t.title);
+      if(navigator.vibrate&&state.settings.sound)navigator.vibrate(200);
     }
   });
+}
+setInterval(checkReminders,30000);
 
-  /* ---------- limpar ---------- */
-  var clearBtn = document.getElementById("clearBtn");
-  var clearArmed = false, clearTimer = null;
-  clearBtn.addEventListener("click", function(){
-    if (!clearArmed){
-      clearArmed = true;
-      clearBtn.textContent = "Toque de novo para apagar tudo";
-      clearBtn.classList.add("confirm");
-      clearTimer = setTimeout(function(){
-        clearArmed = false;
-        clearBtn.textContent = "Limpar tudo e começar outra semana";
-        clearBtn.classList.remove("confirm");
-      }, 4000);
-      return;
-    }
-    clearTimeout(clearTimer);
-    clearArmed = false;
-    clearBtn.textContent = "Limpar tudo e começar outra semana";
-    clearBtn.classList.remove("confirm");
-    items = [];
-    itemsEl.innerHTML = "";
-    habits.forEach(function(h){ h.days = [0,0,0,0,0,0,0]; }); prioDone = [0,0,0];
-    DAYS.forEach(function(_, idx){ blocksByDay[idx] = []; newBlock(idx); newBlock(idx); });
-    ["weekStart","weekEnd","weekPhrase","priority1","priority2","priority3",
-     "sleepGoal","sleepTime","wakeTime","breakPlan","freeTime",
-     "reviewWorked","reviewAdjust","reviewLighten"].forEach(function(id){
-      document.getElementById(id).value = "";
-    });
-    for (var i = 0; i < 4; i++) addItem(false);
-    updateTriage();
-    renderDays();
-    renderBlocks();
-    renderHabits();
-    renderToday();
-    window.scrollTo({top: 0, behavior: "smooth"});
-    toast("Lista limpa. Semana nova, um bloco de cada vez.");
+/* ========= backup, resumo, CSV, baixar o arquivo ========= */
+function summaryText(){
+  var today=todayStr(),monday=mondayOf(today);
+  var lines=["🌿 Minha Rotina — resumo de "+fmtBR(today),""];
+  var prios=(state.weekPriorities[weekKey()]||[]).filter(Boolean);
+  if(prios.length){lines.push("🎯 Prioridades da semana:");prios.forEach(function(p,i){lines.push((i+1)+". "+p)});lines.push("")}
+  var list=sortedTasks(state.tasks.filter(function(t){return occursOn(t,today)}));
+  lines.push("📅 Hoje ("+list.filter(function(t){return isDoneOn(t,today)}).length+"/"+list.length+" concluídas):");
+  list.forEach(function(t){lines.push((isDoneOn(t,today)?"✓ ":"○ ")+(t.time?t.time+" ":"")+t.title+" ["+areaById(t.areaId).name+"]")});
+  var weekDone=0,weekFocus=0;
+  for(var i=0;i<7;i++){weekDone+=completionsOn(addDays(monday,i));weekFocus+=focusOn(addDays(monday,i))}
+  lines.push("","📊 Semana: "+weekDone+" concluída(s) · "+weekFocus+" min de foco");
+  var r=state.reviews[weekKey()];
+  if(r&&(r.wins||r.learn||r.next)){
+    lines.push("","📝 Revisão da semana (energia "+(r.energy||3)+"/5):");
+    if(r.wins)lines.push("Deu certo: "+r.wins);
+    if(r.learn)lines.push("Pesou: "+r.learn);
+    if(r.next)lines.push("Ajustar: "+r.next);
+  }
+  return lines.join("\n");
+}
+$("#exportBtn").addEventListener("click",function(){
+  download("minha-rotina-backup-"+todayStr()+".json",JSON.stringify(state,null,2),"application/json");
+  toast("Backup exportado ✓");
+});
+$("#importFile").addEventListener("change",function(){
+  var file=this.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.areas))throw new Error("formato");
+      state=Object.assign(defaultState(),data);
+      save();render();initSettings();toast("Backup importado ✓");
+    }catch(e){toast("Arquivo inválido — confira se é um backup da Minha Rotina.")}
+  };
+  reader.readAsText(file);this.value="";
+});
+$("#copySummary").addEventListener("click",function(){
+  var text=summaryText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Resumo copiado ✓")},
+      function(){toast("Não consegui copiar automaticamente.")});
+  }else toast("Cópia não suportada neste navegador — use “Baixar resumo”.");
+});
+$("#downloadSummary").addEventListener("click",function(){
+  download("minha-rotina-resumo-"+todayStr()+".txt",summaryText());
+});
+$("#downloadCsv").addEventListener("click",function(){
+  function cell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+  var rows=[["Título","Área","Prioridade","Tipo","Data","Horário","Duração (min)","Etiquetas","Repetição","Concluída","Min focados"].join(";")];
+  sortedTasks(state.tasks).forEach(function(t){
+    rows.push([t.title,areaById(t.areaId).name,t.priority,t.kind||"tarefa",t.date||"",t.time||"",
+      t.duration||45,(t.tags||[]).join(", "),
+      t.recurrence?t.recurrence.type:"none",isDoneGeneral(t)?"sim":"não",t.focusMinutes||0].map(cell).join(";"));
   });
-
-  /* ---------- chips de pausa ---------- */
-  document.querySelectorAll("[data-break]").forEach(function(chip){
-    chip.addEventListener("click", function(){
-      document.getElementById("breakPlan").value = chip.getAttribute("data-break");
-      toast("Pausa definida: " + chip.getAttribute("data-break") + ".");
-    });
+  download("minha-rotina-tarefas.csv","\ufeff"+rows.join("\n"),"text/csv;charset=utf-8");
+});
+function downloadSelf(){
+  /* baixa uma cópia limpa do app (sem os dados renderizados na tela) */
+  var clone=document.documentElement.cloneNode(true);
+  /* os ícones gerados (data URI/blob) são recriados ao abrir a cópia — fora do arquivo baixado */
+  clone.querySelectorAll("[data-generated-icon]").forEach(function(n){n.remove()});
+  ["todayList","brainList","allList","areaList","areaWeight","weekGrid","statBars",
+   "suggestions","weekPrioToday","weekPrioInputs","filterArea","filterTag",
+   "quickArea","fArea","pomoTask"].forEach(function(id){
+    var n=clone.querySelector("#"+id);if(n)n.innerHTML="";
   });
-
-  document.getElementById("addItem").addEventListener("click", function(){ addItem(true); updateTriage(); });
-  document.getElementById("addBlock").addEventListener("click", function(){
-    newBlock(currentDay);
-    renderBlocks();
-    var inputs = blocksEl.querySelectorAll(".task-input");
-    if (inputs.length) inputs[inputs.length - 1].focus();
+  clone.querySelectorAll("input,textarea").forEach(function(n){
+    if(n.type==="checkbox")n.removeAttribute("checked");
+    else if(n.type!=="range"&&n.type!=="color")n.removeAttribute("value");
+    if(n.tagName==="TEXTAREA")n.textContent="";
   });
+  var toastEl=clone.querySelector("#toast");
+  if(toastEl){toastEl.textContent="";toastEl.removeAttribute("style")}
+  var saved=clone.querySelector("#savedLabel");
+  if(saved)saved.textContent="Tudo salvo ✓";
+  clone.querySelectorAll("section.view").forEach(function(s){
+    s.classList.toggle("active",s.id==="view-hoje")});
+  clone.querySelectorAll("nav.tabs button").forEach(function(b){
+    b.setAttribute("aria-selected",b.dataset.tab==="hoje"?"true":"false")});
+  var html="<!doctype html>\n"+clone.outerHTML;
+  download("index.html",html,"text/html;charset=utf-8");
+  toast("index.html baixado — é só subir no GitHub 🐙");
+}
+$("#downloadSelf").addEventListener("click",downloadSelf);
+$("#downloadSelf2").addEventListener("click",downloadSelf);
 
-  /* ---------- hábitos ---------- */
-  var DEFAULT_HABITS = ["Beber água", "Movimentar o corpo", "Dormir no horário"];
-  var habits = [], prioDone = [0,0,0];
-  var habitsEl = document.getElementById("habits");
-  function todayIdx(){ return (new Date().getDay() + 6) % 7; }
-  function newHabit(name, days){
-    var d = (days || []).slice(0,7); while (d.length < 7) d.push(0);
-    return {id: nextId++, name: name || "", days: d.map(function(x){ return x ? 1 : 0; })};
-  }
-  function renderHabits(){
-    habitsEl.innerHTML = "";
-    if (!habits.length) habitsEl.appendChild(el("p", "empty", "Nenhum hábito ainda. Adicione o primeiro abaixo."));
-    habits.forEach(function(h){
-      var card = el("div", "habit");
-      var top = el("div", "habit-top");
-      var inp = el("input"); inp.type = "text"; inp.value = h.name; inp.placeholder = "Ex.: ler 10 páginas"; inp.setAttribute("aria-label", "Nome do hábito");
-      var rm = el("button", "icon-btn"); rm.type = "button"; rm.innerHTML = trashSvg(); rm.setAttribute("aria-label", "Remover hábito");
-      top.appendChild(inp); top.appendChild(rm); card.appendChild(top);
-      var row = el("div", "hdays");
-      var count = el("p", "hcount");
-      function upd(){ count.textContent = h.days.filter(Boolean).length + " de 7 dias"; }
-      DAYS.forEach(function(d, i){
-        var b = el("button", "hd" + (h.days[i] ? " on" : "") + (i === todayIdx() ? " today" : ""), d.short);
-        b.type = "button"; b.setAttribute("aria-pressed", h.days[i] ? "true" : "false"); b.setAttribute("aria-label", h.name + ", " + d.full);
-        b.addEventListener("click", function(){
-          h.days[i] = h.days[i] ? 0 : 1;
-          b.classList.toggle("on", !!h.days[i]); b.setAttribute("aria-pressed", h.days[i] ? "true" : "false");
-          upd(); renderToday();
-        });
-        row.appendChild(b);
-      });
-      upd(); card.appendChild(row); card.appendChild(count);
-      inp.addEventListener("input", function(){ h.name = inp.value; renderToday(); });
-      rm.addEventListener("click", function(){ habits = habits.filter(function(x){ return x.id !== h.id; }); renderHabits(); renderToday(); });
-      habitsEl.appendChild(card);
-    });
-  }
-  document.getElementById("addHabit").addEventListener("click", function(){
-    habits.push(newHabit("")); renderHabits();
-    var ins = habitsEl.querySelectorAll("input"); if (ins.length) ins[ins.length - 1].focus();
-  });
-
-  /* ---------- hoje ---------- */
-  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-  function todoBtn(text, on, small, cls, onClick){
-    var b = el("button", "todo" + (on ? " on" : "") + (cls ? " " + cls : ""));
-    b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
-    var box = el("span", "box"); box.innerHTML = CHECK;
-    b.appendChild(box); b.appendChild(el("span", "tx", text));
-    if (small) b.appendChild(el("small", null, small));
-    if (onClick) b.addEventListener("click", onClick); else b.disabled = true;
-    return b;
-  }
-  function fill(id, nodes, emptyMsg){
-    var c = document.getElementById(id); c.innerHTML = "";
-    if (!nodes.length) c.appendChild(el("p", "empty", emptyMsg));
-    nodes.forEach(function(n){ c.appendChild(n); });
-  }
-  function renderToday(){
-    var now = new Date(), wd = todayIdx(), h = now.getHours();
-    document.getElementById("todayDate").textContent = now.toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"});
-    document.getElementById("greet").textContent = h < 12 ? "Bom dia, Gabriel" : h < 18 ? "Boa tarde, Gabriel" : "Boa noite, Gabriel";
-    var blocks = filledBlocks(wd).slice().sort(function(a,b){ return (a.time || "99:99") < (b.time || "99:99") ? -1 : 1; });
-    fill("todayBlocks", blocks.map(function(b){
-      return todoBtn(b.task.trim(), b.done, (b.time ? b.time + " · " : "") + b.duration, "", function(){
-        b.done = !b.done; renderBlocks(); renderDays(); renderToday(); if (b.done) toast("Bloco feito. Agora a pausa."); });
-    }), "Nenhum bloco para hoje. Abra a aba Semana e planeje o primeiro.");
-    var prios = [1,2,3].map(function(n){ return {n: n, t: document.getElementById("priority" + n).value.trim()}; }).filter(function(p){ return p.t; });
-    fill("todayPrio", prios.map(function(p){
-      return todoBtn(p.t, prioDone[p.n-1], "", "", function(){ prioDone[p.n-1] = prioDone[p.n-1] ? 0 : 1; renderToday(); });
-    }), "Defina suas 3 prioridades na aba Tarefas.");
-    var urg = items.filter(function(i){ return i.grupo === "urgente" && i.text.trim(); });
-    fill("todayUrg", urg.map(function(i){ return todoBtn(i.text.trim(), false, i.prazo.trim(), "urg", null); }), "Nada urgente. Respire.");
-    var hb = habits.filter(function(x){ return x.name.trim(); });
-    fill("todayHab", hb.map(function(x){
-      return todoBtn(x.name.trim(), x.days[wd], "", "", function(){ x.days[wd] = x.days[wd] ? 0 : 1; renderHabits(); renderToday(); });
-    }), "Cadastre hábitos na aba Hábitos.");
-    document.getElementById("stBlocks").textContent = blocks.filter(function(b){ return b.done; }).length + "/" + blocks.length;
-    document.getElementById("stUrg").textContent = urg.length;
-    document.getElementById("stHab").textContent = hb.filter(function(x){ return x.days[wd]; }).length + "/" + hb.length;
-  }
-  document.getElementById("qAdd").addEventListener("click", function(){
-    var inp = document.getElementById("qText"), t = inp.value.trim();
-    if (!t){ inp.focus(); return; }
-    var g = document.getElementById("qGroup").value;
-    var blank = items.filter(function(i){ return !i.text.trim(); })[0];
-    if (blank){
-      blank.text = t; blank.grupo = g;
-      blank._textInput.value = t; blank._grupoSelect.value = g;
-    } else { addItem(false, {text: t, grupo: g}); }
-    inp.value = ""; updateTriage(); renderToday();
-    toast(g ? "Anotado e classificado." : "Anotado. Classifique depois na aba Tarefas.");
-  });
-  document.getElementById("qText").addEventListener("keydown", function(e){ if (e.key === "Enter") document.getElementById("qAdd").click(); });
-  ["priority1","priority2","priority3"].forEach(function(id){ document.getElementById(id).addEventListener("input", renderToday); });
-
-  /* ---------- abas ---------- */
-  var tabs = document.querySelectorAll("[data-tab]");
-  function showView(v){
-    document.querySelectorAll("[data-view]").forEach(function(n){ n.hidden = n.getAttribute("data-view") !== v; });
-    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-tab") === v ? "true" : "false"); });
-    if (v === "hoje") renderToday();
-    window.scrollTo(0, 0);
-    try { history.replaceState(null, "", "#" + v); } catch (e) {}
-  }
-  tabs.forEach(function(t){ t.addEventListener("click", function(){ showView(t.getAttribute("data-tab")); }); });
-
-  /* ---------- salvar no aparelho ---------- */
-  var KEY = "minha-rotina-v2";
-  var FIELDS = ["weekStart","weekEnd","weekPhrase","priority1","priority2","priority3","sleepGoal","sleepTime","wakeTime","breakPlan","freeTime","reviewWorked","reviewAdjust","reviewLighten"];
-  function snapshot(){
-    var f = {}; FIELDS.forEach(function(id){ f[id] = document.getElementById(id).value; });
-    return {v: 2, fields: f, prioDone: prioDone, habits: habits.map(function(h){ return {name: h.name, days: h.days}; }),
-      blocks: blocksByDay,
-      items: items.filter(function(i){ return i.text.trim(); }).map(function(i){ return {text: i.text, area: i.area, prazo: i.prazo, peso: i.peso, grupo: i.grupo}; })};
-  }
-  var saveTimer = null;
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(snapshot())); } catch (e) {} }
-  function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
-  ["input","change","click"].forEach(function(ev){ document.addEventListener(ev, scheduleSave); });
-  function applyState(st){
-    st = st || {};
-    var f = st.fields || {};
-    FIELDS.forEach(function(id){ document.getElementById(id).value = f[id] || ""; });
-    items = []; itemsEl.innerHTML = "";
-    (st.items || []).forEach(function(d){ addItem(false, d); });
-    while (items.length < 3) addItem(false);
-    DAYS.forEach(function(_, i){
-      var list = (st.blocks && st.blocks[i]) || [];
-      blocksByDay[i] = list.map(function(b){ return {id: nextId++, time: b.time || "", duration: b.duration || "40 min", task: b.task || "", pause: b.pause || "", done: !!b.done}; });
-      if (!blocksByDay[i].length){ newBlock(i); newBlock(i); }
-    });
-    habits = (st.habits ? st.habits : DEFAULT_HABITS.map(function(n){ return {name: n}; })).map(function(h){ return newHabit(h.name, h.days); });
-    prioDone = st.prioDone || [0,0,0];
-    currentDay = todayIdx();
-    updateTriage(); renderDays(); renderBlocks(); renderHabits(); renderToday();
-  }
-  function saveFile(name, text, type){
-    var url = URL.createObjectURL(new Blob([text], {type: type}));
-    var a = document.createElement("a"); a.href = url; a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-  }
-  document.getElementById("backupBtn").addEventListener("click", function(){
-    saveFile("minha-rotina-backup.json", JSON.stringify(snapshot()), "application/json");
-    toast("Backup baixado. Use Restaurar para voltar a ele.");
-  });
-  document.getElementById("restoreBtn").addEventListener("click", function(){ document.getElementById("restoreFile").click(); });
-  document.getElementById("restoreFile").addEventListener("change", function(e){
-    var file = e.target.files[0]; if (!file) return;
-    var r = new FileReader();
-    r.onload = function(){
-      try {
-        var st = JSON.parse(r.result);
-        if (!st || st.v !== 2) throw new Error("formato");
-        applyState(st); save(); toast("Backup restaurado.");
-      } catch (err) { toast("Esse arquivo não é um backup do Minha Rotina."); }
-      e.target.value = "";
-    };
-    r.readAsText(file);
-  });
-
-  /* ---------- início ---------- */
-  var saved = null;
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { saved = null; }
-  applyState(saved);
-  var startView = (location.hash || "").replace("#", "");
-  showView(["hoje","tarefas","semana","habitos","revisao"].indexOf(startView) >= 0 ? startView : "hoje");
-  window.scrollTo(0, 0);
-})();
+/* ========= início ========= */
+function initSettings(){
+  $("#focusRange").value=state.settings.focusMin;
+  $("#focusVal").textContent=state.settings.focusMin;
+  $("#breakRange").value=state.settings.breakMin;
+  $("#breakVal").textContent=state.settings.breakMin;
+  $("#soundToggle").checked=state.settings.sound!==false;
+  if(pomo.phase==="idle")pomo.remaining=state.settings.focusMin*60;
+  drawPomo();refreshNotifyStatus();
+}
+render();initSettings();checkReminders();
 </script>
 </body>
 </html>
