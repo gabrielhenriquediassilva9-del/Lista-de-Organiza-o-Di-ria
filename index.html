@@ -12,9 +12,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232f6f5e'/%3E%3Crect x='92' y='118' width='328' height='318' rx='38' fill='%23fbf7ec'/%3E%3Cpath d='M92 156a38 38 0 0 1 38-38h252a38 38 0 0 1 38 38v52H92z' fill='%23d97742'/%3E%3Crect x='156' y='78' width='30' height='76' rx='15' fill='%23fbf7ec'/%3E%3Crect x='326' y='78' width='30' height='76' rx='15' fill='%23fbf7ec'/%3E%3Cpolyline points='150,302 214,366 332,238' fill='none' stroke='%232f6f5e' stroke-width='46' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='388' cy='388' r='80' fill='%23d97742' stroke='%23fbf7ec' stroke-width='16'/%3E%3Cpath d='M388 388V342M388 388l36 20' fill='none' stroke='%23fbf7ec' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
-/* Ícone do app embutido no arquivo único: calendário + tarefa concluída + relógio do pomodoro.
-   Gera o apple-touch-icon (180x180 PNG) e o manifest PWA (192/512) como data URI/blob,
-   sem nenhum arquivo externo — funciona igual no GitHub Pages e na tela de início. */
+/* Ícone e manifest: se os arquivos reais do pacote estiverem ao lado deste
+   index.html (manifest.webmanifest + apple-touch-icon.png, como no GitHub
+   Pages), eles são usados — é o que o iPhone reconhece melhor na tela de
+   início. Sem eles (arquivo único sozinho), gera ícone e manifest embutidos.
+   Também registra o service worker sw.js (offline) quando ele existe,
+   sem quebrar nada quando não existe. */
 (function(){
   var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>"
     +"<rect width='512' height='512' rx='112' fill='#2f6f5e'/>"
@@ -26,37 +29,67 @@
     +"<circle cx='388' cy='388' r='80' fill='#d97742' stroke='#fbf7ec' stroke-width='16'/>"
     +"<path d='M388 388V342M388 388l36 20' fill='none' stroke='#fbf7ec' stroke-width='18' stroke-linecap='round'/>"
     +"</svg>";
-  var img=new Image();
-  img.onload=function(){
-    function png(size){
-      var c=document.createElement("canvas");c.width=size;c.height=size;
-      var ctx=c.getContext("2d");
-      ctx.fillStyle="#2f6f5e";ctx.fillRect(0,0,size,size);
-      ctx.drawImage(img,0,0,size,size);
-      return c.toDataURL("image/png");
+  function addLink(rel,href,sizes){
+    var link=document.createElement("link");
+    link.rel=rel;link.href=href;
+    if(sizes)link.sizes=sizes;
+    link.setAttribute("data-generated-icon","");
+    document.head.appendChild(link);
+  }
+  function useRealFiles(){
+    addLink("apple-touch-icon","apple-touch-icon.png","180x180");
+    addLink("manifest","manifest.webmanifest");
+  }
+  function useGenerated(){
+    var img=new Image();
+    img.onload=function(){
+      function png(size){
+        var c=document.createElement("canvas");c.width=size;c.height=size;
+        var ctx=c.getContext("2d");
+        ctx.fillStyle="#2f6f5e";ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img,0,0,size,size);
+        return c.toDataURL("image/png");
+      }
+      try{
+        addLink("apple-touch-icon",png(180),"180x180");
+        var manifest={
+          name:"Minha Rotina",short_name:"Minha Rotina",lang:"pt-BR",
+          description:"Tarefas, blocos de foco, semana e revisão — sua rotina organizada.",
+          start_url:".",scope:".",display:"standalone",
+          background_color:"#eef3f0",theme_color:"#2f6f5e",
+          icons:[
+            {src:png(192),sizes:"192x192",type:"image/png",purpose:"any"},
+            {src:png(512),sizes:"512x512",type:"image/png",purpose:"any"}
+          ]
+        };
+        addLink("manifest",URL.createObjectURL(
+          new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"})));
+      }catch(e){/* favicon SVG acima continua valendo */}
+    };
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  }
+  function exists(url){
+    return fetch(url,{method:"HEAD",cache:"no-store"})
+      .then(function(r){return r.ok})
+      .catch(function(){return false});
+  }
+  /* arquivos reais e service worker só na página hospedada de verdade
+     (GitHub Pages, tela de início); numa prévia embutida usa o embutido */
+  var topLevel=false;
+  try{topLevel=window.top===window.self}catch(e){}
+  var hosted=topLevel&&/^https?:$/.test(location.protocol)&&typeof fetch==="function";
+  if(hosted){
+    exists("manifest.webmanifest").then(function(ok){
+      if(ok)useRealFiles();else useGenerated();
+    });
+    if("serviceWorker" in navigator){
+      exists("sw.js").then(function(ok){
+        if(ok)navigator.serviceWorker.register("sw.js").catch(function(){});
+      });
     }
-    try{
-      var apple=document.createElement("link");
-      apple.rel="apple-touch-icon";apple.sizes="180x180";
-      apple.href=png(180);apple.setAttribute("data-generated-icon","");
-      document.head.appendChild(apple);
-      var manifest={
-        name:"Minha Rotina",short_name:"Minha Rotina",lang:"pt-BR",
-        description:"Tarefas, blocos de foco, semana e revisão — sua rotina organizada.",
-        start_url:".",scope:".",display:"standalone",
-        background_color:"#eef3f0",theme_color:"#2f6f5e",
-        icons:[
-          {src:png(192),sizes:"192x192",type:"image/png",purpose:"any"},
-          {src:png(512),sizes:"512x512",type:"image/png",purpose:"any"}
-        ]
-      };
-      var link=document.createElement("link");
-      link.rel="manifest";link.setAttribute("data-generated-icon","");
-      link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
-      document.head.appendChild(link);
-    }catch(e){/* favicon SVG acima continua valendo */}
-  };
-  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  }else{
+    useGenerated();
+  }
 })();
 </script>
 <title>Minha Rotina</title>
@@ -145,6 +178,14 @@ dialog::backdrop{background:rgba(10,20,16,.55)}
 .days-pick button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-weight:650}
 .days-pick button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+.topic-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:10px 0}
+.topic-row input{flex:1;min-width:220px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:650}
+.note-box{background:var(--surface2);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:14px}
+.note-box p{margin:0 0 6px;font-weight:700}
+.note-box ul{margin:0;padding-left:20px}.note-box li{margin:5px 0}
+.store-links{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+.store-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font-weight:650;text-decoration:none}
+.sync-status{font-weight:600}
 footer{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -328,9 +369,48 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px 0}
 
     <div class="card">
       <h2>🔔 Lembretes</h2>
-      <p class="muted">Defina um horário de lembrete em cada tarefa (✎). Com a página aberta, avisamos aqui dentro — e, se você permitir, também por notificação do navegador.</p>
+      <p class="muted">Defina um horário de lembrete em cada tarefa (✎). Com a página aberta, avisamos aqui dentro — e, se você permitir, também por notificação do navegador. Para o aviso chegar com o app fechado, configure as notificações no celular logo abaixo.</p>
       <button class="btn secondary" id="notifyBtn" type="button">Permitir notificações</button>
       <span class="muted" id="notifyStatus"></span>
+    </div>
+
+    <div class="card" id="ntfyCard">
+      <h2>📱 Notificações no celular</h2>
+      <p class="muted" style="margin-top:0">Para o lembrete chegar <strong>mesmo com o navegador fechado</strong>, a Minha Rotina usa o <strong>ntfy</strong> — gratuito, sem conta e sem cadastro. Você instala o app ntfy uma vez, assina o seu tópico secreto abaixo, e os lembretes das suas tarefas chegam como notificação no celular. Ao tocar nela, a Minha Rotina abre.</p>
+      <ol class="steps">
+        <li>Instale o app <strong>ntfy</strong> no celular e permita as notificações quando ele pedir.
+          <span class="store-links">
+            <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">🍎 ntfy na App Store (iPhone)</a>
+            <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">▶ ntfy no Google Play (Android)</a>
+          </span>
+        </li>
+        <li>Copie o seu tópico secreto:
+          <span class="topic-row">
+            <input type="text" id="ntfyTopic" readonly aria-label="Seu tópico secreto do ntfy" autocomplete="off" spellcheck="false">
+            <button class="btn secondary" id="ntfyCopy" type="button">Copiar tópico</button>
+          </span>
+        </li>
+        <li>Abra o app ntfy, toque em <strong>＋</strong> (assinar / subscribe), cole o tópico exatamente como está — sem <em>https://ntfy.sh/</em> na frente — deixe o servidor padrão (<em>ntfy.sh</em>) e confirme.</li>
+        <li>Volte aqui e envie um teste. Se a notificação chegar no celular, está tudo funcionando.</li>
+      </ol>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="ntfyTest" type="button">Enviar teste agora</button>
+        <button class="btn secondary" id="ntfySyncNow" type="button">Sincronizar lembretes agora</button>
+        <button class="btn ghost" id="ntfyRegen" type="button">Gerar novo tópico</button>
+      </div>
+      <label class="row" style="font-size:15px;color:var(--ink);margin-top:14px"><input type="checkbox" id="ntfyEnabled" checked style="width:22px;height:22px"> Agendar lembretes automaticamente no celular</label>
+      <p class="muted sync-status" id="ntfySyncStatus" role="status"></p>
+      <p class="muted">A sincronização é automática: ao abrir o app e ao salvar uma tarefa, agendamos no ntfy os lembretes das próximas 72 horas — tarefas com horário de lembrete (ou de início) e as recorrentes incluídas.</p>
+      <div class="note-box">
+        <p>Para você saber, sem letra miúda:</p>
+        <ul>
+          <li><strong>Agendamento máximo de 3 dias</strong> (limite do ntfy). Abrir a Minha Rotina renova a janela; se ficar mais de 3 dias sem abrir, os lembretes param até você abrir de novo.</li>
+          <li><strong>Lembrete já agendado não é cancelado</strong> ao editar, concluir ou excluir a tarefa — ele ainda pode chegar no horário antigo. Mudanças valem para os próximos agendamentos.</li>
+          <li>A notificação chega <strong>pelo app ntfy</strong> (com o nome e o ícone dele), não pela Minha Rotina. Tocar nela abre este app.</li>
+          <li>O tópico é a sua senha: quem souber o nome pode receber e enviar avisos nele. Não compartilhe. O título da tarefa passa pelo servidor público <em>ntfy.sh</em> para virar notificação.</li>
+          <li>O tópico fica salvo neste aparelho e não vai no backup em JSON. Ao trocar de celular, copie o mesmo tópico ou gere um novo e assine de novo no app ntfy.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="card">
@@ -352,11 +432,11 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px 0}
       <ol class="steps">
         <li>Toque em <strong>“Baixar index.html”</strong> no topo desta página.</li>
         <li>No GitHub, crie um repositório novo (ex.: <em>minha-rotina</em>).</li>
-        <li>Envie o arquivo <strong>index.html</strong> para a raiz do repositório (Add file → Upload files).</li>
+        <li>Envie o <strong>index.html</strong> para a raiz do repositório (Add file → Upload files). Se você recebeu o pacote completo, envie junto <strong>manifest.webmanifest</strong>, <strong>apple-touch-icon.png</strong>, <strong>icon-192.png</strong>, <strong>icon-512.png</strong> e <strong>sw.js</strong> — eles dão o ícone certo na tela de início e o funcionamento offline.</li>
         <li>Em <strong>Settings → Pages</strong>, escolha a branch <em>main</em> e a pasta <em>/ (root)</em>, e salve.</li>
-        <li>Em 1–2 minutos seu app fica no ar em <em>seu-usuario.github.io/minha-rotina</em> — e continua salvando no navegador de cada aparelho.</li>
+        <li>Em 1–2 minutos seu app fica no ar em <em>seu-usuario.github.io/minha-rotina</em> — e continua salvando no navegador de cada aparelho. As notificações no celular (ntfy, acima) funcionam igual nessa versão.</li>
       </ol>
-      <p class="muted">O ícone do app (calendário com tarefa concluída e relógio) já vai embutido no arquivo: ele aparece na aba do navegador e, ao adicionar à tela de início, como ícone do app “Minha Rotina”.</p>
+      <p class="muted">O ícone do app (calendário com tarefa concluída e relógio) aparece na aba do navegador e, ao adicionar à tela de início, como ícone do app “Minha Rotina”. Com os arquivos do pacote ao lado do index.html, o ícone e o modo offline ficam ainda mais confiáveis; sem eles, o app gera o ícone sozinho e funciona do mesmo jeito.</p>
       <button class="btn" id="downloadSelf2" type="button">⬇ Baixar index.html agora</button>
     </div>
   </section>
@@ -446,6 +526,9 @@ function save(){
     try{localStorage.setItem(KEY,JSON.stringify(state));
       var d=new Date();
       $("#savedLabel").textContent="Tudo salvo ✓ "+pad(d.getHours())+":"+pad(d.getMinutes());
+      /* salvou algo (tarefa nova/editada/concluída…): reagenda os
+         lembretes no celular via ntfy, com uma pequena espera */
+      if(typeof scheduleNtfySync==="function")scheduleNtfySync();
     }catch(e){$("#savedLabel").textContent="⚠ Não consegui salvar neste navegador"}
   },180);
 }
@@ -1040,6 +1123,219 @@ function checkReminders(){
 }
 setInterval(checkReminders,30000);
 
+/* ========= notificações no celular (ntfy) =========
+   Sem servidor próprio: o app agenda os lembretes no ntfy.sh (header At),
+   e o app ntfy no celular entrega a notificação mesmo com o navegador
+   fechado. Limites honestos: agendamento máximo de 3 dias e lembrete já
+   agendado não pode ser cancelado daqui. */
+var NTFY_TOPIC_KEY="minha-rotina-ntfy-topic";
+var NTFY_SENT_KEY="minha-rotina-ntfy-sent";
+var NTFY_ENABLED_KEY="minha-rotina-ntfy-enabled";
+var NTFY_WINDOW_MS=72*60*60*1000;
+var ntfySyncing=false,ntfySyncTimer=null,ntfyRegenArmed=false;
+
+function ntfyRandomTopic(){
+  var chars="abcdefghjkmnpqrstuvwxyz23456789",out="";
+  try{
+    var buf=new Uint8Array(20);
+    (window.crypto||window.msCrypto).getRandomValues(buf);
+    for(var i=0;i<buf.length;i++)out+=chars[buf[i]%chars.length];
+  }catch(e){
+    for(var j=0;j<20;j++)out+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  return "minha-rotina-"+out;
+}
+function ntfyTopic(){
+  var topic=null;
+  try{topic=localStorage.getItem(NTFY_TOPIC_KEY)}catch(e){}
+  if(!topic||!/^minha-rotina-[a-z0-9]{16,}$/.test(topic)){
+    topic=ntfyRandomTopic();
+    try{localStorage.setItem(NTFY_TOPIC_KEY,topic)}catch(e){}
+  }
+  return topic;
+}
+function ntfyEnabled(){
+  try{return localStorage.getItem(NTFY_ENABLED_KEY)!=="0"}catch(e){return true}
+}
+function ntfySentMap(){
+  try{
+    var map=JSON.parse(localStorage.getItem(NTFY_SENT_KEY)||"{}");
+    return (map&&typeof map==="object")?map:{};
+  }catch(e){return {}}
+}
+function ntfySaveSentMap(map){
+  /* limpa agendamentos que já passaram para o mapa não crescer sem fim */
+  var cutoff=Math.floor(Date.now()/1000)-24*60*60;
+  Object.keys(map).forEach(function(k){if(map[k]<cutoff)delete map[k]});
+  try{localStorage.setItem(NTFY_SENT_KEY,JSON.stringify(map))}catch(e){}
+}
+function ntfyAppUrl(){
+  /* endereço deste app, para a notificação abrir a Minha Rotina ao tocar;
+     numa prévia embutida não há endereço público, então vai sem Click */
+  var topLevel=false;
+  try{topLevel=window.top===window.self}catch(e){}
+  if(topLevel&&/^https?:$/.test(location.protocol))
+    return location.origin+location.pathname;
+  return "";
+}
+function ntfyPost(body,headers){
+  var all={"Title":"Minha Rotina"};
+  Object.keys(headers||{}).forEach(function(k){all[k]=headers[k]});
+  var click=ntfyAppUrl();
+  if(click)all["Click"]=click;
+  return fetch("https://ntfy.sh/"+encodeURIComponent(ntfyTopic()),{
+    method:"POST",headers:all,body:body
+  }).then(function(res){
+    if(!res.ok)throw new Error("ntfy respondeu "+res.status);
+    return res;
+  });
+}
+function ntfySetStatus(msg){
+  var el=$("#ntfySyncStatus");
+  if(el)el.textContent=msg;
+}
+function ntfyOccurrences(){
+  /* ocorrências com lembrete (ou horário de início) nas próximas 72h,
+     incluindo tarefas recorrentes, pulando as já concluídas naquele dia */
+  var now=Date.now(),limit=now+NTFY_WINDOW_MS,out=[];
+  for(var offset=0;offset<=4;offset++){
+    var ds=addDays(todayStr(),offset);
+    state.tasks.forEach(function(t){
+      var time=t.reminder||t.time;
+      if(!time||!occursOn(t,ds)||isDoneOn(t,ds))return;
+      var when=parseDate(ds);
+      when.setHours(+time.slice(0,2),+time.slice(3,5),0,0);
+      var ts=when.getTime();
+      if(ts<=now+30000||ts>limit)return;
+      out.push({task:t,date:ds,time:time,ts:ts,unix:Math.floor(ts/1000)});
+    });
+  }
+  return out.sort(function(a,b){return a.ts-b.ts});
+}
+function syncNtfyReminders(manual){
+  if(ntfySyncing)return Promise.resolve();
+  if(typeof fetch!=="function"){
+    ntfySetStatus("Este navegador não consegue falar com o ntfy — os lembretes dentro do app continuam funcionando.");
+    return Promise.resolve();
+  }
+  if(!ntfyEnabled()){
+    ntfySetStatus("Agendamento automático pausado. Ligue a opção acima para os lembretes irem para o celular.");
+    return Promise.resolve();
+  }
+  var occurrences=ntfyOccurrences();
+  var sent=ntfySentMap();
+  var pending=occurrences.filter(function(o){
+    return !sent[o.task.id+"|"+o.unix];
+  });
+  if(!pending.length){
+    var d=new Date();
+    ntfySetStatus(occurrences.length
+      ? "Tudo agendado ✓ "+occurrences.length+" lembrete(s) nas próximas 72h já estão no ntfy (conferido às "+pad(d.getHours())+":"+pad(d.getMinutes())+")."
+      : "Nenhum lembrete nas próximas 72h. Defina um horário de lembrete (ou de início) numa tarefa e ele é agendado sozinho.");
+    if(manual)toast(occurrences.length?"Lembretes já estavam agendados ✓":"Nenhum lembrete nas próximas 72h.");
+    return Promise.resolve();
+  }
+  ntfySyncing=true;
+  ntfySetStatus("Agendando "+pending.length+" lembrete(s) no celular…");
+  var done=0,failed=0;
+  var chain=Promise.resolve();
+  pending.forEach(function(o){
+    chain=chain.then(function(){
+      var body="🔔 "+o.time+" · "+o.task.title
+        +(o.task.time&&o.task.time!==o.time?" (começa às "+o.task.time+")":"")
+        +" — "+fmtBR(o.date);
+      return ntfyPost(body,{"Tags":"bell","At":String(o.unix)})
+        .then(function(){
+          sent[o.task.id+"|"+o.unix]=o.unix;
+          ntfySaveSentMap(sent);
+          done++;
+        })
+        .catch(function(){failed++});
+    });
+  });
+  return chain.then(function(){
+    ntfySyncing=false;
+    var d=new Date(),when=pad(d.getHours())+":"+pad(d.getMinutes());
+    if(failed&&!done){
+      ntfySetStatus("Não consegui falar com o ntfy agora (sem internet?). Tento de novo ao abrir o app ou salvar uma tarefa.");
+      if(manual)toast("Não consegui agendar agora — confira a internet.");
+    }else{
+      ntfySetStatus("Sincronizado às "+when+" ✓ "+occurrences.length+" lembrete(s) agendado(s) para as próximas 72h"
+        +(failed?" ("+failed+" falhou/falharam e será/serão tentado(s) de novo)":"")+".");
+      if(manual)toast("Lembretes sincronizados com o celular ✓");
+    }
+  });
+}
+function scheduleNtfySync(){
+  clearTimeout(ntfySyncTimer);
+  ntfySyncTimer=setTimeout(function(){syncNtfyReminders(false)},1500);
+}
+function renderNtfy(){
+  var input=$("#ntfyTopic");
+  if(input)input.value=ntfyTopic();
+  var toggle=$("#ntfyEnabled");
+  if(toggle)toggle.checked=ntfyEnabled();
+}
+$("#ntfyCopy").addEventListener("click",function(){
+  var topic=ntfyTopic(),input=$("#ntfyTopic");
+  function fallback(){
+    if(input){input.focus();input.select()}
+    toast("Tópico selecionado — copie e cole no app ntfy.");
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(topic).then(
+      function(){toast("Tópico copiado ✓ Cole no app ntfy.")},fallback);
+  }else fallback();
+});
+$("#ntfyTest").addEventListener("click",function(){
+  var btn=this;
+  btn.disabled=true;btn.textContent="Enviando teste…";
+  ntfyPost("Teste da Minha Rotina ✓ Se esta notificação chegou, os lembretes vão chegar mesmo com o app fechado.",
+    {"Tags":"white_check_mark"})
+    .then(function(){
+      toast("Teste enviado ✓ Confira a notificação no celular.");
+      ntfySetStatus("Teste enviado agora. Se não chegar em alguns segundos, confira no app ntfy se o tópico assinado é exatamente o de cima e se as notificações do ntfy estão permitidas.");
+    })
+    .catch(function(){
+      toast("Não consegui enviar o teste — confira a internet e tente de novo.");
+      ntfySetStatus("O teste não saiu (sem internet ou ntfy fora do ar). Tente de novo em instantes.");
+    })
+    .then(function(){btn.disabled=false;btn.textContent="Enviar teste agora"});
+});
+$("#ntfySyncNow").addEventListener("click",function(){
+  syncNtfyReminders(true);
+});
+$("#ntfyRegen").addEventListener("click",function(){
+  var btn=this;
+  if(!ntfyRegenArmed){
+    ntfyRegenArmed=true;
+    btn.textContent="Tem certeza? Toque de novo para gerar outro";
+    setTimeout(function(){
+      ntfyRegenArmed=false;btn.textContent="Gerar novo tópico";
+    },6000);
+    return;
+  }
+  ntfyRegenArmed=false;btn.textContent="Gerar novo tópico";
+  try{
+    localStorage.setItem(NTFY_TOPIC_KEY,ntfyRandomTopic());
+    localStorage.removeItem(NTFY_SENT_KEY);
+  }catch(e){}
+  renderNtfy();
+  toast("Novo tópico gerado — assine ele no app ntfy (o antigo para de receber).");
+  ntfySetStatus("Tópico novo criado. Assine o tópico acima no app ntfy e envie um teste; os lembretes das próximas 72h já estão sendo reagendados para ele.");
+  syncNtfyReminders(false);
+});
+$("#ntfyEnabled").addEventListener("change",function(){
+  try{localStorage.setItem(NTFY_ENABLED_KEY,this.checked?"1":"0")}catch(e){}
+  if(this.checked)syncNtfyReminders(false);
+  else ntfySetStatus("Agendamento automático pausado. Lembretes já agendados no ntfy ainda podem chegar (não dá para cancelá-los daqui).");
+});
+function initNtfy(){
+  renderNtfy();
+  /* abrir o app renova a janela de 72h de lembretes agendados */
+  syncNtfyReminders(false);
+}
+
 /* ========= backup, resumo, CSV, baixar o arquivo ========= */
 function summaryText(){
   var today=todayStr(),monday=mondayOf(today);
@@ -1108,6 +1404,11 @@ function downloadSelf(){
    "quickArea","fArea","pomoTask"].forEach(function(id){
     var n=clone.querySelector("#"+id);if(n)n.innerHTML="";
   });
+  /* o tópico secreto do ntfy nunca vai dentro do arquivo baixado */
+  var topicInput=clone.querySelector("#ntfyTopic");
+  if(topicInput)topicInput.removeAttribute("value");
+  var syncStatus=clone.querySelector("#ntfySyncStatus");
+  if(syncStatus)syncStatus.textContent="";
   clone.querySelectorAll("input,textarea").forEach(function(n){
     if(n.type==="checkbox")n.removeAttribute("checked");
     else if(n.type!=="range"&&n.type!=="color")n.removeAttribute("value");
@@ -1138,7 +1439,7 @@ function initSettings(){
   if(pomo.phase==="idle")pomo.remaining=state.settings.focusMin*60;
   drawPomo();refreshNotifyStatus();
 }
-render();initSettings();checkReminders();
+render();initSettings();checkReminders();initNtfy();
 </script>
 </body>
 </html>
